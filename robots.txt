@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://your-domain-here.com/sitemap.xml
+Sitemap: https://nexus-ai6767.github.io/Astron-Spark/sitemap.xml
