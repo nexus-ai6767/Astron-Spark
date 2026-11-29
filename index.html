@@ -6,16 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add('js');(function(){var u=navigator.userAgent||'',o='other';if(/Android/i.test(u))o='android';else if(/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))o='ios';else if(/Windows/i.test(u))o='windows';else if(/Mac OS X|Macintosh/.test(u))o='mac';else if(/Linux|X11|CrOS/.test(u))o='linux';document.documentElement.setAttribute('data-os',o)})()</script>
 
-<title>ASTRON — Voice-first personal AI that runs on your machine</title>
-<meta name="description" content="ASTRON is a personal AI system for voice, vision, automation and local intelligence — designed to run privately on your own machine.">
+<title>ASTRON | Personal AI Assistant for Windows &amp; Android</title>
+<meta name="description" content="Meet ASTRON, a personal AI assistant for Windows and Android with voice interaction, local AI, vision tools and automation. Explore features and downloads.">
 <meta name="theme-color" content="#040913">
 
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ASTRON">
+<meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://nexus-ai6767.github.io/Astron-Spark/">
 <meta property="og:title" content="ASTRON — Personal AI, running on your machine">
 <meta property="og:description" content="Voice, vision, memory and automation with local intelligence. Private by design.">
 <meta property="og:image" content="https://nexus-ai6767.github.io/Astron-Spark/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ASTRON | Personal AI Assistant for Windows &amp; Android">
+<meta name="twitter:description" content="Explore ASTRON for Windows and Android: voice interaction, local AI, vision tools and automation.">
+<meta name="twitter:image" content="https://nexus-ai6767.github.io/Astron-Spark/og-image.jpg">
 
 <link rel="icon" href="favicon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
@@ -46,24 +51,77 @@
       "@id": "https://nexus-ai6767.github.io/Astron-Spark/#app",
       "name": "ASTRON",
       "applicationCategory": "UtilitiesApplication",
-      "operatingSystem": "Windows, Android",
+      "operatingSystem": [
+        "Windows",
+        "Android"
+      ],
       "softwareVersion": "1.2",
-      "description": "Voice-first personal AI assistant with local AI (Ollama), voice commands, gesture control, vision tools and persistent memory — designed to run on your own machine.",
+      "description": "ASTRON is a personal AI assistant available for Windows and Android. Features vary by platform and edition; the Windows edition includes desktop-focused tools, while the Android app is a separate mobile build.",
       "image": "https://nexus-ai6767.github.io/Astron-Spark/og-image.jpg",
       "offers": [
-        { "@type": "Offer", "name": "Astro Nova", "price": "0", "priceCurrency": "INR" },
-        { "@type": "Offer", "name": "Astro", "price": "0", "priceCurrency": "INR" },
-        { "@type": "Offer", "name": "Astro Prime (Windows PC)", "price": "950", "priceCurrency": "INR" }
+        {
+          "@type": "Offer",
+          "name": "Astro Nova",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Astro",
+          "price": "0",
+          "priceCurrency": "INR"
+        },
+        {
+          "@type": "Offer",
+          "name": "Astro Prime (Windows PC)",
+          "price": "950",
+          "priceCurrency": "INR"
+        }
       ]
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
-        { "@type": "Question", "name": "Does ASTRON send my data to the cloud?", "acceptedAnswer": { "@type": "Answer", "text": "Not by default. ASTRON is built to run against a local model through Ollama, so conversations and commands stay on your machine unless you choose to connect an external service." } },
-        { "@type": "Question", "name": "What operating systems are supported?", "acceptedAnswer": { "@type": "Answer", "text": "The current release targets Windows for gesture control, automation and system-level commands. Voice and local-AI features work more broadly — check the README in the release download for details." } },
-        { "@type": "Question", "name": "Do I need a powerful computer?", "acceptedAnswer": { "@type": "Answer", "text": "It depends on which local model you connect. Smaller models run comfortably on modest hardware; larger ones benefit from a dedicated GPU. ASTRON itself is lightweight." } },
-        { "@type": "Question", "name": "What’s the difference between Astro Nova, Astro and Astro Prime?", "acceptedAnswer": { "@type": "Answer", "text": "Astro Nova is the free, self-configured community version and Astro is a gentler beginner edition. Astro Prime is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form." } },
-        { "@type": "Question", "name": "Can I request a feature that isn’t listed?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — use the custom build form and describe what you’re trying to do. Most requests are scoped as part of a custom build." } }
+        {
+          "@type": "Question",
+          "name": "Does ASTRON send my data to the cloud?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not by default. ASTRON is built to run against a local model through Ollama, so conversations and commands stay on your machine unless you choose to connect an external service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What operating systems are supported?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ASTRON is available for Windows and Android as separate editions. Features differ by platform: Windows includes desktop-focused tools such as system automation and gesture controls, while Android is a separate mobile app. Check the relevant download and documentation section for build-specific details."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need a powerful computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on which local model you connect. Smaller models run comfortably on modest hardware; larger ones benefit from a dedicated GPU. ASTRON itself is lightweight."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What’s the difference between Astro Nova, Astro and Astro Prime?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Astro Nova is the free, self-configured community version and Astro is a gentler beginner edition. Astro Prime is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I request a feature that isn’t listed?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes — use the custom build form and describe what you’re trying to do. Most requests are scoped as part of a custom build."
+          }
+        }
       ]
     }
   ]
