@@ -735,3 +735,32 @@ html[lang=hi] .eyebrow,html[lang=hi] .cmd-label{text-transform:none}
 
 /* logo image */
 .logo-img{width:34px;height:34px;border-radius:9px;flex:none;box-shadow:0 0 22px rgba(47,123,255,.5)}
+
+
+/* ================= ASTRON ID ================= */
+.astron-auth-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:20px;background:rgba(2,7,18,.78);backdrop-filter:blur(16px)}
+.astron-auth-overlay[hidden]{display:none}
+.astron-auth-card{position:relative;width:min(100%,440px);max-height:min(90vh,760px);overflow:auto;padding:34px;border:1px solid rgba(110,160,255,.25);border-radius:24px;background:linear-gradient(155deg,rgba(14,26,49,.98),rgba(5,11,24,.99));box-shadow:0 30px 100px rgba(0,0,0,.55),0 0 55px rgba(47,123,255,.12);color:#f4f7ff}
+.astron-auth-close{position:absolute;right:18px;top:14px;border:0;background:none;color:#aebbd3;font-size:30px;cursor:pointer}
+.astron-auth-brand{display:flex;align-items:center;gap:10px;margin-bottom:26px;font-weight:700;letter-spacing:.16em;font-size:13px}
+.astron-auth-brand img{object-fit:contain}
+.astron-auth-card .eyebrow{margin-bottom:10px}
+.astron-auth-card h2{font-size:30px;margin:0 0 8px}
+.astron-auth-sub{color:#aab8d0;margin:0 0 24px;line-height:1.6}
+.astron-auth-card form{display:grid;gap:9px}
+.astron-auth-card label{font-size:12px;color:#b8c7df;margin-top:5px}
+.astron-auth-card input{width:100%;min-height:48px;border:1px solid rgba(145,175,225,.24);border-radius:11px;background:rgba(255,255,255,.055);padding:0 14px;color:#fff;font:inherit;outline:none}
+.astron-auth-card input:focus{border-color:#58a4ff;box-shadow:0 0 0 3px rgba(47,123,255,.15)}
+.astron-auth-submit{width:100%;justify-content:center;margin-top:10px}
+.astron-auth-google{width:100%;min-height:46px;margin-top:12px;border:1px solid rgba(145,175,225,.25);border-radius:11px;background:rgba(255,255,255,.055);color:#f4f7ff;font:600 14px inherit;cursor:pointer}
+.astron-auth-google:hover{background:rgba(255,255,255,.1)}
+.astron-auth-link,.astron-auth-switch button{border:0;background:none;color:#8fc4ff;cursor:pointer;font:inherit}
+.astron-auth-link{display:block;margin:15px auto 0;font-size:13px}
+.astron-auth-switch{text-align:center;color:#aab8d0;font-size:13px;margin:18px 0 0}
+.astron-auth-message{min-height:20px;margin:14px 0 0;color:#8ee9b5;font-size:13px;line-height:1.5}
+.astron-auth-message.is-error{color:#ff9b9b}
+.astron-auth-legal{font-size:11px;color:#7f8da7;text-align:center;margin:14px 0 0}
+.astron-auth-legal a{color:#a8caff}
+.astron-auth-user{padding:16px;border:1px solid rgba(145,175,225,.2);border-radius:12px;color:#c9d8ef;overflow-wrap:anywhere}
+body.astron-auth-open{overflow:hidden}
+@media(max-width:520px){.astron-auth-card{padding:28px 22px;border-radius:19px}.astron-auth-card h2{font-size:26px}}

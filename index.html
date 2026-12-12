@@ -148,6 +148,7 @@
     <a href="docs.html">Docs</a>
   </nav>
   <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language to Hindi" title="हिन्दी / English"><span>हिं</span></button>
+  <button type="button" class="btn btn-ghost btn-sm" id="astron-account-open">Sign in</button>
   <a href="#downloads" class="btn btn-primary btn-sm nav-cta">Download</a>
   <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span></span><span></span></button>
 </header>
@@ -164,6 +165,7 @@
   <a href="docs.html">Docs &amp; release notes</a>
   <a href="#custom">Custom build</a>
   <button type="button" class="lang-toggle wide" id="langToggleM" aria-label="Switch language to Hindi"><span>हिन्दी में देखें</span></button>
+  <button type="button" class="btn btn-ghost" id="astron-account-open-mobile">Sign in / Create account</button>
   <a href="#downloads" class="btn btn-primary">Download ASTRON</a>
 </div>
 
@@ -950,6 +952,33 @@
   <button type="button" class="getbar-x" aria-label="Dismiss">×</button>
 </div>
 
+<!-- ================= ASTRON ACCOUNT ================= -->
+<div class="astron-auth-overlay" id="astron-auth-overlay" hidden>
+  <section class="astron-auth-card" role="dialog" aria-modal="true" aria-labelledby="astron-auth-title">
+    <button type="button" class="astron-auth-close" id="astron-auth-close" aria-label="Close">×</button>
+    <div class="astron-auth-brand"><img src="astron-logo.webp" alt="" width="38" height="38"><span>ASTRON ID</span></div>
+    <p class="eyebrow">ONE ACCOUNT · YOUR ASTRON</p>
+    <h2 id="astron-auth-title">Welcome back.</h2>
+    <p class="astron-auth-sub" id="astron-auth-sub">Sign in to your ASTRON account.</p>
+    <div class="astron-auth-user" id="astron-auth-user" hidden></div>
+    <form id="astron-auth-form">
+      <label for="astron-auth-name" id="astron-auth-name-label" hidden>Full name</label>
+      <input id="astron-auth-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="80" hidden>
+      <label for="astron-auth-email">Email address</label>
+      <input id="astron-auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="astron-auth-password" id="astron-auth-password-label">Password</label>
+      <input id="astron-auth-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+      <button class="btn btn-primary astron-auth-submit" type="submit" id="astron-auth-submit">Sign in</button>
+    </form>
+    <button type="button" class="astron-auth-google" id="astron-auth-google">Continue with Google</button>
+    <button type="button" class="astron-auth-link" id="astron-auth-forgot">Forgot password?</button>
+    <p class="astron-auth-switch" id="astron-auth-switch">New to ASTRON? <button type="button" id="astron-auth-mode">Create an account</button></p>
+    <button type="button" class="astron-auth-submit btn btn-ghost" id="astron-auth-signout" hidden>Sign out</button>
+    <p class="astron-auth-message" id="astron-auth-message" role="status" aria-live="polite"></p>
+    <p class="astron-auth-legal">By continuing, you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+  </section>
+</div>
+
 <!-- ================= WEBSITE ASSISTANT ================= -->
 <div id="astron-site-assistant">
   <section id="astron-assistant-panel" role="dialog" aria-label="ASTRON website assistant" aria-modal="false" hidden>
@@ -962,6 +991,9 @@
   <button type="button" id="astron-assistant-launch" aria-label="Open ASTRON website assistant" aria-expanded="false" aria-controls="astron-assistant-panel"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle class="as-orb" cx="20" cy="20" r="14" stroke="#8ee9ff" stroke-width="1.5"/><path d="M20 8 23.5 16.5 32 20 23.5 23.5 20 32 16.5 23.5 8 20 16.5 16.5 20 8Z" fill="#c8f6ff"/><circle cx="20" cy="20" r="3" fill="#2f7bff"/></svg></button>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="auth-config.js" defer></script>
+<script src="auth.js" defer></script>
 <script src="core.js" defer></script>
 <script src="site-config.js" defer></script>
 <script src="i18n.js" defer></script>

@@ -10,3 +10,6 @@ Static site (HTML, CSS, vanilla JS). Upload every file in this folder to the roo
 
 ## Backend (optional, for payments and the assistant)
 `npm install`, copy `.env.example` to `.env`, then `npm start`. See `server.js`.
+
+## ASTRON ID authentication
+See `AUTHENTICATION_SETUP.md` to connect the website's email/password, email verification, password reset and Google sign-in UI to Supabase. The site is not connected until you enter your own Supabase project URL and public anon key in `auth-config.js` and configure redirect/provider settings.
