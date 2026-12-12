@@ -1,8 +1,8 @@
 /* ASTRON ID configuration.
- * Paste your Supabase Project URL and anon/public key here.
+ * Supabase Project URL and publishable key.
  * NEVER put a service_role key or any private secret in this file.
  */
 window.ASTRON_AUTH_CONFIG = {
-  supabaseUrl: 'YOUR_SUPABASE_PROJECT_URL',
-  supabaseAnonKey: 'YOUR_SUPABASE_ANON_PUBLIC_KEY'
+  supabaseUrl: 'https://scymclhumpktxolexpja.supabase.co',
+  supabaseAnonKey: 'sb_publishable_jNBKcjDqTqq6jE8CI9Z_Kw_-RFGpXSY'
 };
