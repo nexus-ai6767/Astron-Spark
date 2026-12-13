@@ -764,11 +764,3 @@ html[lang=hi] .eyebrow,html[lang=hi] .cmd-label{text-transform:none}
 .astron-auth-user{padding:16px;border:1px solid rgba(145,175,225,.2);border-radius:12px;color:#c9d8ef;overflow-wrap:anywhere}
 body.astron-auth-open{overflow:hidden}
 @media(max-width:520px){.astron-auth-card{padding:28px 22px;border-radius:19px}.astron-auth-card h2{font-size:26px}}
-
-/* ASTRON authenticated download and Pro-access panel */
-.astron-access-panel{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,.75fr);gap:28px;align-items:center;margin:34px 0 8px;padding:clamp(22px,4vw,34px);border:1px solid rgba(83,157,255,.28);border-radius:22px;background:linear-gradient(135deg,rgba(13,29,56,.94),rgba(5,12,27,.96));box-shadow:0 18px 60px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.035)}
-.astron-access-panel h3{font-size:clamp(22px,3vw,30px);margin:4px 0 8px}.astron-access-description,.astron-access-user{color:var(--muted,#aab8d0);line-height:1.65}.astron-access-user{font-size:13px;overflow-wrap:anywhere}.astron-access-actions{display:grid;gap:10px;justify-items:stretch}.astron-access-actions .btn{justify-content:center}.astron-access-status{margin:0;min-height:20px;color:#a9c9ef;font-size:13px;line-height:1.5}.astron-access-status[data-state="error"]{color:#ff9b9b}.astron-access-status[data-state="success"]{color:#8ee9b5}.astron-access-actions button:disabled{opacity:.62;cursor:not-allowed}
-.dl-row [data-astron-download]{white-space:nowrap}.astron-access-panel[hidden]{display:none}
-@media(max-width:700px){.astron-access-panel{grid-template-columns:1fr;gap:18px}.astron-access-actions{width:100%}.dl-row [data-astron-download]{width:100%;justify-content:center}}
-
-.dl-list[hidden],.verify-grid[hidden]{display:none!important}

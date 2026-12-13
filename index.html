@@ -61,7 +61,7 @@
       "offers": [
         {
           "@type": "Offer",
-          "name": "ASTRON Free",
+          "name": "Astro Nova",
           "price": "0",
           "priceCurrency": "INR"
         },
@@ -71,6 +71,12 @@
           "price": "0",
           "priceCurrency": "INR"
         },
+        {
+          "@type": "Offer",
+          "name": "Astro Prime (Windows PC)",
+          "price": "950",
+          "priceCurrency": "INR"
+        }
       ]
     },
     {
@@ -102,10 +108,10 @@
         },
         {
           "@type": "Question",
-          "name": "What’s the difference between ASTRON Free, ASTRON Starter and ASTRON Pro?",
+          "name": "What’s the difference between Astro Nova, Astro and Astro Prime?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "ASTRON Free is the self-configured community version and ASTRON Starter is the beginner edition. ASTRON Pro is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form."
+            "text": "Astro Nova is the free, self-configured community version and Astro is a gentler beginner edition. Astro Prime is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form."
           }
         },
         {
@@ -189,7 +195,7 @@
         <a href="#command-playground" class="btn btn-ghost btn-lg"><span class="play" aria-hidden="true">▶</span> Try the command lab</a>
       </div>
       <ul class="hero-points">
-        <li>Runs locally</li><li>Windows &amp; Android</li><li>ASTRON Free version</li>
+        <li>Runs locally</li><li>Windows &amp; Android</li><li>Free Astro Nova version</li>
       </ul>
     </div>
   </div>
@@ -537,39 +543,39 @@
     <div class="section-head reveal center">
       <p class="eyebrow"><span class="eyebrow-dot"></span>Pricing</p>
       <h2>Choose your system.</h2>
-      <p class="lead">Start free with the community version, or unlock the full ASTRON Pro Windows application with administrator-approved access.</p>
+      <p class="lead">Start free with the community version, or unlock the full Astro Prime Windows application with a one-time purchase.</p>
     </div>
 
     <div class="pricing-grid" data-stagger>
       <article class="price-card reveal">
-        <p class="tier">ASTRON Free</p>
+        <p class="tier">Astro Nova</p>
         <p class="price">₹0</p>
         <p class="price-note">Community version for experimenting with your own AI assistant.</p>
         <ul class="ticks">
           <li>Local AI integration</li><li>Voice commands</li><li>Basic memory</li><li>Desktop interface</li><li>Community support</li>
         </ul>
-        <button type="button" class="btn btn-ghost" data-astron-download="free">Start free</button>
+        <a href="JARVIS_PC_RELEASE.zip" class="btn btn-ghost" download>Start free</a>
       </article>
 
       <article class="price-card featured reveal" id="starter">
         <span class="ribbon">Beginner friendly</span>
-        <p class="tier">ASTRON Starter</p>
+        <p class="tier">Astro</p>
         <p class="price">₹0</p>
         <p class="price-note">Learn the foundations of a personal AI assistant before jumping into the advanced architecture.</p>
         <ul class="ticks">
           <li>Voice assistant</li><li>Local AI / Ollama</li><li>Notes + memory</li><li>Basic PC commands</li><li>Futuristic desktop HUD</li>
         </ul>
-        <button type="button" class="btn btn-primary" data-astron-download="starter">Download ASTRON Starter</button>
+        <a href="JARVIS_STARTER.zip" class="btn btn-primary" download>Download Astro</a>
       </article>
 
       <article class="price-card pro reveal">
-        <p class="tier">ASTRON Pro · Windows PC</p>
-        <p class="price">Manual approval</p>
+        <p class="tier">Astro Prime · Windows PC</p>
+        <p class="price">₹950 <small>one-time</small></p>
         <p class="price-note">The full application — Vision, Voice, Smart Command Engine, Serious Mode, local AI and OCR.</p>
         <ul class="ticks">
           <li>Advanced workflows</li><li>Custom integrations</li><li>Advanced HUD</li><li>Device automation</li><li>Priority configuration</li>
         </ul>
-        <a href="#downloads" class="btn btn-ghost">Request Pro access</a>
+        <a href="#jarvis-pro-payment" class="btn btn-ghost">Buy Astro Prime</a>
       </article>
     </div>
 
@@ -588,19 +594,19 @@
       </div>
       <div class="picker-results" aria-live="polite">
         <div class="pick-card" data-result="starter" hidden>
-          <p class="tier">ASTRON Starter · ₹0</p>
+          <p class="tier">Astro · ₹0</p>
           <p>The beginner edition. Learn the foundations of a personal AI assistant: voice, local AI through Ollama, notes and memory, and basic PC commands. Needs Python 3.11+ and Ollama.</p>
-          <button type="button" class="btn btn-primary" data-astron-download="starter">Download ASTRON Starter</button>
+          <a class="btn btn-primary" href="JARVIS_STARTER.zip" download>Download Astro</a>
         </div>
         <div class="pick-card" data-result="core" hidden>
-          <p class="tier">ASTRON Free · ₹0</p>
+          <p class="tier">Astro Nova · ₹0</p>
           <p>The community version for experimenting with your own AI assistant on a 64-bit Windows PC with Python 3.11+ and Ollama.</p>
-          <button type="button" class="btn btn-primary" data-astron-download="free">Start free</button>
+          <a class="btn btn-primary" href="JARVIS_PC_RELEASE.zip" download>Start free</a>
         </div>
         <div class="pick-card" data-result="pro" hidden>
-          <p class="tier">ASTRON Pro · Manual approval</p>
+          <p class="tier">Astro Prime · ₹950 one-time</p>
           <p>The full Windows application: Vision, Voice, Smart Command Engine, Serious Mode, local AI and OCR, with advanced workflows and device automation.</p>
-          <a class="btn btn-primary" href="#downloads">Request Pro access</a>
+          <a class="btn btn-primary" href="#jarvis-pro-payment">Buy Astro Prime</a>
         </div>
         <div class="pick-card" data-result="android" hidden>
           <p class="tier">ASTRON for Android</p>
@@ -614,10 +620,10 @@
       <p class="cmp-swipe">Swipe sideways to compare →</p>
       <div class="cmp-scroll" tabindex="0" role="region" aria-label="Edition comparison table, scrolls sideways on small screens">
         <table class="cmp-table">
-          <caption class="sr-only">ASTRON Free, ASTRON Starter and ASTRON Pro compared</caption>
-          <thead><tr><th scope="col">Compare</th><th scope="col" data-col="core">ASTRON Free</th><th scope="col" data-col="starter">ASTRON Starter</th><th scope="col" data-col="pro">ASTRON Pro</th></tr></thead>
+          <caption class="sr-only">Astro Nova, Astro and Astro Prime compared</caption>
+          <thead><tr><th scope="col">Compare</th><th scope="col" data-col="core">Astro Nova</th><th scope="col" data-col="starter">Astro</th><th scope="col" data-col="pro">Astro Prime</th></tr></thead>
           <tbody>
-            <tr class="price-row"><th scope="row">Price</th><td data-col="core">₹0</td><td data-col="starter">₹0</td><td data-col="pro">Administrator approval</td></tr>
+            <tr class="price-row"><th scope="row">Price</th><td data-col="core">₹0</td><td data-col="starter">₹0</td><td data-col="pro">₹950 one-time</td></tr>
             <tr><th scope="row">Best for</th><td data-col="core">Experimenting with your own assistant</td><td data-col="starter">Learning the foundations</td><td data-col="pro">The full application</td></tr>
             <tr><th scope="row">Voice</th><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="starter"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
             <tr><th scope="row">Local AI / Ollama</th><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="starter"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
@@ -635,7 +641,7 @@
       <p class="cmp-note">A dash means the feature isn’t listed for that edition. The Android app is a separate download — see the mobile edition below.</p>
     </div>
 
-    <p class="price-foot reveal">ASTRON Free and Starter downloads require an ASTRON ID. ASTRON Pro requires administrator approval.</p>
+    <p class="price-foot reveal">Prices in Indian rupees. Digital products are delivered after payment verification — see the <a class="inline-link" href="refund.html">refund policy</a>.</p>
   </div>
 </section>
 
@@ -648,12 +654,12 @@
       <p class="lead">An on-device AI app for your Android phone. Download the APK, open it and follow Android’s installation prompts.</p>
       <ul class="check-list compact">
         <li>On-device AI assistant</li>
-        <li>A separate mobile edition from the Windows releases</li>
+        <li>Separate from the Windows Astro Prime purchase</li>
         <li>Debug build — for early testers</li>
       </ul>
       <div class="android-cta">
         <span class="rec-badge rec-android">Recommended for your device</span>
-        <button type="button" class="btn btn-primary btn-lg" data-astron-download="android">Download APK</button>
+        <a class="btn btn-primary btn-lg" href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v1.0.0/astron-android.apk" download="ASTRON-Android.apk">Download APK <span aria-hidden="true">↗</span></a>
         <small>v1.0.0 · about 57 MB · Android</small>
       </div>
       <p class="note">Android may ask you to allow installs from your browser or file manager. Only install on a device you control, and only from this page or the official GitHub release.</p>
@@ -726,7 +732,7 @@
           <div><dt>Requires</dt><dd>64-bit Windows · Python 3.11+ · Ollama</dd></div>
         </dl>
         <div class="dl-hash"><span>SHA-256</span><code data-sha="JARVIS_PC_RELEASE.zip">a22d46b820222f35912ad125cdf2e29a8fb4e9e4cbb2889a3936f418f5bf8a79</code><button type="button" class="copy-btn" data-copy-sha>Copy</button></div>
-        <button type="button" class="btn btn-primary btn-sm" data-astron-download="free">Download</button>
+        <a class="btn btn-primary btn-sm" href="JARVIS_PC_RELEASE.zip" download>Download</a>
       </article>
 
       <article class="dl-row reveal">
@@ -740,7 +746,7 @@
           <div><dt>Requires</dt><dd>Python 3.11+ · Ollama (installed separately)</dd></div>
         </dl>
         <div class="dl-hash"><span>SHA-256</span><code data-sha="JARVIS_STARTER.zip">6a2a71e448d66a3ccc7c152fbcf24f7cf3ed783fd305b40109dabdb0c73dc682</code><button type="button" class="copy-btn" data-copy-sha>Copy</button></div>
-        <button type="button" class="btn btn-ghost btn-sm" data-astron-download="starter">Download</button>
+        <a class="btn btn-ghost btn-sm" href="JARVIS_STARTER.zip" download>Download</a>
       </article>
 
       <article class="dl-row m-android reveal">
@@ -753,24 +759,10 @@
           <div><dt>Size</dt><dd>about 57 MB</dd></div>
           <div><dt>Requires</dt><dd>Android phone · installs from unknown sources allowed</dd></div>
         </dl>
-        <div class="dl-hash"><span>SHA-256</span><em>Checksum will be published with the verified private APK release.</em></div>
-        <button type="button" class="btn btn-ghost btn-sm" data-astron-download="android">Download</button>
+        <div class="dl-hash"><span>SHA-256</span><em>Not published yet — compare the file on the <a class="inline-link" href="https://github.com/nexus-ai6767/jarvis-ai/releases/tag/v1.0.0" target="_blank" rel="noopener">GitHub release page</a>.</em></div>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v1.0.0/astron-android.apk" download="ASTRON-Android.apk">Download</a>
       </article>
     </div>
-
-    <section class="astron-access-panel reveal" aria-labelledby="astron-access-title" id="astron-access-panel">
-      <div class="astron-access-copy">
-        <p class="eyebrow"><span class="eyebrow-dot"></span>ASTRON ID · ACCESS CONTROL</p>
-        <h3 id="astron-access-title">Your ASTRON downloads</h3>
-        <p class="astron-access-description" id="astron-access-description">Sign in with your ASTRON ID to access authenticated downloads and request ASTRON Pro.</p>
-        <p class="astron-access-user" id="astron-access-user" hidden></p>
-      </div>
-      <div class="astron-access-actions">
-        <button type="button" class="btn btn-primary" id="astron-pro-request" disabled>Request Pro Access</button>
-        <p class="astron-access-status" id="astron-pro-status" role="status" aria-live="polite">Sign in to view your Pro access status.</p>
-        <a class="btn btn-ghost" id="astron-admin-link" href="admin.html" hidden>Open admin dashboard</a>
-      </div>
-    </section>
 
     <div class="verify-grid reveal">
       <details class="verify" open>
@@ -788,7 +780,7 @@
       <div class="safety">
         <h3>Stay safe</h3>
         <ul class="ticks">
-          <li>Download only from the authenticated ASTRON download portal.</li>
+          <li>Download only from this page or the official GitHub release.</li>
           <li>The installers are plain <code>.bat</code> and <code>.py</code> text files — open them in a text editor and read them before you run anything.</li>
           <li>The scripts aren’t code-signed, so Windows may show a warning. Checking the checksum first is the right move.</li>
           <li>ASTRON can control your PC, microphone and camera. Enable each module deliberately.</li>
@@ -810,7 +802,60 @@
   </div>
 </section>
 
-<!-- Legacy UPI checkout removed: ASTRON Pro access is managed by administrator approval. -->
+<!-- ================= PAYMENT ================= -->
+<section class="section" id="jarvis-pro-payment">
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow-dot"></span>Astro Prime checkout</p>
+      <h2>Activate <span class="grad">Astro Prime.</span></h2>
+      <p class="lead">One-time purchase of ₹950. Scan the QR code with any UPI app, then submit your reference for manual verification.</p>
+    </div>
+
+    <div class="pay-grid reveal">
+      <div class="pay-card">
+        <p class="tier">UPI · fixed amount</p>
+        <div class="qr"><img src="jarvis-pro-qr.png" alt="UPI QR code for Astro Prime, ₹950" width="410" height="410" loading="lazy"></div>
+        <p class="pay-amount">₹950</p>
+        <p class="pay-upi" id="upiId">7387947607@ibl</p>
+        <button class="btn btn-ghost btn-sm" type="button" id="copyUpi">Copy UPI ID</button>
+      </div>
+
+      <div class="pay-side">
+        <ol class="pay-steps">
+          <li><b>1</b><span>Pay exactly ₹950 to the UPI ID shown. Check the receiver before confirming.</span></li>
+          <li><b>2</b><span>After paying, submit your email and UPI transaction / reference ID below.</span></li>
+          <li><b>3</b><span>The payment is verified manually — a screenshot or form submission alone does not unlock the product.</span></li>
+          <li><b>4</b><span>Use the same email and order reference to check status. Approved orders get secure download access.</span></li>
+        </ol>
+
+        <form id="proPaymentForm" class="form-card">
+          <label for="proBuyerName">Your name</label>
+          <input id="proBuyerName" name="buyerName" maxlength="100" required autocomplete="name" placeholder="Full name">
+          <label for="proBuyerEmail">Email for delivery</label>
+          <input id="proBuyerEmail" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com">
+          <label for="proPayerName">Name on UPI app <em>(optional)</em></label>
+          <input id="proPayerName" name="payerName" maxlength="100" placeholder="Payer name">
+          <label for="proUtr">UPI transaction / UTR ID</label>
+          <input id="proUtr" name="utr" required minlength="8" maxlength="80" pattern="[A-Za-z0-9\-]{8,80}" placeholder="Enter transaction reference">
+          <label class="checkline"><input type="checkbox" name="amountConfirmed" required> I paid ₹950 to the UPI ID shown above.</label>
+          <p class="note">By submitting, you agree to the <a class="inline-link" href="terms.html">Terms</a> and <a class="inline-link" href="refund.html">Refund policy</a>. See the <a class="inline-link" href="privacy.html">Privacy policy</a> for how your details are used.</p>
+          <button class="btn btn-primary" type="submit">Submit for verification</button>
+          <p id="proPaymentStatus" class="note" role="status" aria-live="polite">Payments are reviewed manually. Never share your UPI PIN, OTP or banking password.</p>
+        </form>
+
+        <form id="proOrderStatusForm" class="form-card">
+          <p class="tier">Check order / download status</p>
+          <label for="proOrderId">Order reference</label>
+          <input id="proOrderId" name="orderId" required maxlength="40" placeholder="Reference returned after submission">
+          <label for="proStatusEmail">Email used above</label>
+          <input id="proStatusEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com">
+          <button class="btn btn-ghost" type="submit">Check status</button>
+          <p id="proOrderStatus" class="note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ================= FAQ ================= -->
 <section class="section" id="faq">
@@ -834,8 +879,8 @@
         <div class="faq-answer"><p>It depends on which local model you connect. Smaller models run comfortably on modest hardware; larger ones benefit from a dedicated GPU. ASTRON itself is lightweight.</p></div>
       </details>
       <details class="faq-item">
-        <summary>What’s the difference between ASTRON Free, ASTRON Starter and ASTRON Pro?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>ASTRON Free is the self-configured community version and ASTRON Starter is the beginner edition. ASTRON Pro is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form.</p></div>
+        <summary>What’s the difference between Astro Nova, Astro and Astro Prime?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Astro Nova is the free, self-configured community version and Astro is a gentler beginner edition. Astro Prime is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form.</p></div>
       </details>
       <details class="faq-item">
         <summary>Can I request a feature that isn’t listed?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -876,8 +921,8 @@
       <h2>Ready to activate?</h2>
       <p class="lead">Get the current ASTRON build and start creating your own personal AI system.</p>
       <div class="hero-actions center">
-        <button type="button" class="btn btn-primary btn-lg hide-android" data-astron-download="free">Download ASTRON build</button>
-        <button type="button" class="btn btn-primary btn-lg only-android" data-astron-download="android">Download Android app</button>
+        <a href="JARVIS_PC_RELEASE.zip" class="btn btn-primary btn-lg hide-android" download>Download ASTRON build</a>
+        <a href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v1.0.0/astron-android.apk" class="btn btn-primary btn-lg only-android" download="ASTRON-Android.apk">Download Android app</a>
         <a href="#pricing" class="btn btn-ghost btn-lg">Compare editions</a>
       </div>
     </div>
@@ -949,7 +994,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="auth-config.js" defer></script>
 <script src="auth.js" defer></script>
-<script src="access.js" defer></script>
 <script src="core.js" defer></script>
 <script src="site-config.js" defer></script>
 <script src="i18n.js" defer></script>

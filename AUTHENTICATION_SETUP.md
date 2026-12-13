@@ -21,11 +21,7 @@ Keep email confirmation enabled for production. Configure Supabase SMTP/custom S
 Upload the changed website files, including `auth.js`, `auth-config.js`, and the updated `index.html` and `style.css`, to the same GitHub Pages repository. Test sign-up, email verification, sign-in, sign-out and password reset in a private browser window.
 
 ## Important scope and security
-- The original authentication layer provides website account creation and login. The Pro approval and protected download system is implemented separately; follow `PRO_ACCESS_SETUP.md` to deploy its SQL migration and Edge Functions.
+- This first version provides website account creation and login only. It does not yet link an ASTRON desktop installation, protect paid downloads, or create a user profile database.
 - The Supabase anon/publishable key is designed to be public; security comes from Supabase Auth and database Row Level Security, not hiding this key.
 - Do not store private keys, payment details, passwords, or service-role credentials in frontend files.
 - Google sign-in is shown but will work only after the Google provider and redirect URLs are configured.
-
-
-## Protected downloads and Pro access
-See `PRO_ACCESS_SETUP.md`. Windows releases are delivered from a private Supabase Storage bucket through short-lived signed URLs. Do not add release ZIPs to the public GitHub Pages repository.
