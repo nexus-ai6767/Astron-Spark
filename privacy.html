@@ -32,7 +32,7 @@
   <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language to Hindi" title="हिन्दी / English"><span>हिं</span></button>
 </header>
 <main id="main">
-<section class="page-hero"><div class="container"><p class="eyebrow"><span class="eyebrow-dot"></span>Legal</p><h1>Privacy policy</h1><p class="meta">Last updated 1 November 2026</p></div></section>
+<section class="page-hero"><div class="container"><p class="eyebrow"><span class="eyebrow-dot"></span>Legal</p><h1>Privacy policy</h1><p class="meta">Last updated 13 December 2026</p></div></section>
 <div class="container doc-layout">
 <aside class="doc-toc" aria-label="On this page"><h4>On this page</h4><a href="#who">Who we are</a><a href="#collect">What we collect</a><a href="#use">How we use it</a><a href="#third">Third parties</a><a href="#storage">Storage and cookies</a><a href="#rights">Your choices</a><a href="#software">The software</a><a href="#contact">Contact</a></aside>
 <article class="prose">
@@ -41,30 +41,33 @@
 <p>This website is operated by <strong>[operator’s legal name and address — to be added]</strong>. In this policy, “we” means that operator. For privacy questions email <a href="mailto:jyotipatil9476@gmail.com">jyotipatil9476@gmail.com</a>.</p>
 <h2 id="collect">What we collect</h2>
 <ul>
-<li><strong>Payment submissions (Astro Prime).</strong> When you submit a payment reference we store the name you enter, your email address, the payer name, and the UPI transaction reference (UTR), plus an order reference and its status.</li>
+<li><strong>ASTRON ID account data.</strong> When you register or sign in, Supabase Auth processes your email address, account UID, authentication credentials and sign-in/session data. If you provide a name during signup, it is stored as account metadata. Google sign-in is processed through the Google OAuth provider.</li>
+<li><strong>Pro access requests.</strong> When you request ASTRON Pro, we store your Auth UID, request status and timestamps. Administrator reviews store the reviewing administrator UID and review timestamp.</li>
+<li><strong>Entitlements and audit records.</strong> We store whether your ASTRON Pro entitlement is active or revoked, who granted it, and a record of administrator approval, rejection or revocation actions.</li>
 <li><strong>Messages you send us.</strong> The custom-build form opens your own email app with the text you typed. We only receive it if you send that email.</li>
 <li><strong>Website assistant questions.</strong> A question you type into the assistant is sent to our server. If an AI provider has been configured for the assistant, the question is forwarded to that provider to produce an answer; otherwise a built-in guide answers it.</li>
-<li><strong>Technical logs.</strong> Like any web server, ours and our host’s may log your IP address, browser type and the pages requested for security and reliability.</li>
+<li><strong>Technical logs.</strong> Our hosting and service providers may log IP address, browser type, timestamps and requested resources for security and reliability.</li>
 </ul>
 <p>We do not run advertising trackers or analytics scripts on this site, and we do not sell personal data.</p>
 <h2 id="use">How we use it</h2>
 <ul>
-<li>To verify your payment and deliver the product you bought.</li>
-<li>To answer support requests and handle refunds.</li>
+<li>To authenticate ASTRON ID users, process Pro access requests and enforce download permissions.</li>
+<li>To record administrator decisions, protect release files and provide support.</li>
 <li>To keep the site secure and prevent abuse (for example, rate-limiting requests).</li>
 </ul>
 <h2 id="third">Third parties</h2>
 <ul>
-<li><strong>GitHub.</strong> Your browser requests public repository information from <code>api.github.com</code> to show star and download counts, and the Android APK is downloaded from GitHub. GitHub receives your IP address as part of those requests.</li>
-<li><strong>Payment apps and banks.</strong> Payments are made by UPI in your own payment app. We never see your bank login or card details.</li>
+<li><strong>Supabase.</strong> Supabase provides authentication, PostgreSQL database services, Edge Functions and private file storage. Your account UID, request status and entitlement information are processed there.</li>
+<li><strong>Google OAuth.</strong> If you choose Google sign-in, Google processes the authentication flow under its own privacy terms.</li>
+<li><strong>GitHub.</strong> Your browser may request public repository information from <code>api.github.com</code> to show public project statistics. GitHub receives your IP address as part of those requests.</li>
 <li><strong>AI provider (optional).</strong> See “Website assistant questions” above. Do not type personal or sensitive information into the assistant.</li>
 </ul>
 <p>The fonts on this site are served from the site itself, not from a third-party font service.</p>
 <h2 id="storage">Storage and cookies</h2>
-<p>We do not set tracking cookies. Your browser may store small preferences on your own device (language, sound on/off, assistant voice on/off). Clear your site data to remove them.</p>
-<p>Order records are kept on our server in private storage and are retained only as long as needed for delivery, support, refunds and any legal or accounting obligations.</p>
+<p>Supabase Auth stores session tokens in your browser so you remain signed in across page loads. The site may also store small preferences on your own device (language, sound on/off, assistant voice on/off). These are not advertising trackers.</p>
+<p>Pro requests, entitlements and administrator audit records are stored in the Supabase project database. Release files are held in a private Storage bucket. Download links are short-lived signed URLs; anyone holding a currently valid signed URL may use it until it expires.</p>
 <h2 id="rights">Your choices</h2>
-<p>You can ask us to show, correct or delete the personal data we hold about you, subject to legal record-keeping duties. Email us from the address you used for your order. Your rights may vary by where you live; if applicable law, including India’s Digital Personal Data Protection Act, 2023, gives you additional rights, we will honour them.</p>
+<p>You can ask us to show, correct or delete the personal data we hold about you, subject to legal record-keeping duties. Email us from the address associated with your ASTRON ID. Your rights may vary by where you live; if applicable law, including India’s Digital Personal Data Protection Act, 2023, gives you additional rights, we will honour them.</p>
 <h2 id="software">The ASTRON software itself</h2>
 <p>The ASTRON apps are designed to run on your own device with a local model. By default they do not send your conversations to us. If you connect an external service yourself, that service’s own privacy terms apply.</p>
 <h2 id="contact">Contact</h2>

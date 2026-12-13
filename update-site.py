@@ -48,6 +48,8 @@ def main():
     for name in names:
         path = os.path.join(HERE, name)
         if not os.path.isfile(path):
+            path = os.path.join(HERE, "private-release-staging", name)
+        if not os.path.isfile(path):
             print(f"! missing {name}, skipped")
             continue
         digest, size, date = sha256(path), human(os.path.getsize(path)), zip_date(path)

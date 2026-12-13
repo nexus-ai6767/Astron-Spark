@@ -331,15 +331,6 @@
     check();
   })();
 
-  /* ---------- copy UPI id ---------- */
-  const copy = $('#copyUpi');
-  if (copy) copy.addEventListener('click', async () => {
-    const id = ($('#upiId') || {}).textContent || '';
-    try { await navigator.clipboard.writeText(id.trim()); copy.textContent = 'Copied ✓'; }
-    catch (_) { copy.textContent = 'Press Ctrl+C to copy'; const r = document.createRange(); r.selectNodeContents($('#upiId')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-    setTimeout(() => (copy.textContent = 'Copy UPI ID'), 2000);
-  });
-
   /* ---------- custom build form (opens email client) ---------- */
   const contact = $('#contactForm');
   if (contact) contact.addEventListener('submit', e => {
@@ -350,41 +341,4 @@
     location.href = 'mailto:' + OWNER_EMAIL + '?subject=' + subject + '&body=' + body;
   });
 
-  /* ---------- manual payment client (talks to server.js /api) ---------- */
-  (function payments() {
-    const API = window.ASTRON_PAYMENT_API || '/api';
-    const submit = $('#proPaymentForm'), statusForm = $('#proOrderStatusForm');
-    async function request(path, data) {
-      const r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      const j = await r.json().catch(() => ({ error: 'Unexpected server response' }));
-      if (!r.ok) throw new Error(j.error || 'Request failed');
-      return j;
-    }
-    const say = (el, m, s) => { el.textContent = m; el.dataset.state = s || ''; };
-    if (submit) submit.addEventListener('submit', async e => {
-      e.preventDefault();
-      const b = submit.querySelector('button[type=submit]'), s = $('#proPaymentStatus'), f = new FormData(submit);
-      b.disabled = true; say(s, 'Submitting securely…');
-      try {
-        const j = await request('/orders', { buyerName: f.get('buyerName'), email: f.get('email'), payerName: f.get('payerName'), utr: f.get('utr'), amountConfirmed: f.get('amountConfirmed') === 'on' });
-        $('#proOrderId').value = j.orderId; $('#proStatusEmail').value = f.get('email');
-        say(s, 'Submitted. Save order reference ' + j.orderId + '. Your download stays locked while payment is reviewed.', 'success');
-      } catch (err) { say(s, err.message, 'error'); } finally { b.disabled = false; }
-    });
-    if (statusForm) statusForm.addEventListener('submit', async e => {
-      e.preventDefault();
-      const b = statusForm.querySelector('button[type=submit]'), s = $('#proOrderStatus'), f = new FormData(statusForm);
-      b.disabled = true; say(s, 'Checking order…');
-      const old = statusForm.querySelector('.dl-link'); if (old) old.remove();
-      try {
-        const j = await request('/orders/status', { orderId: f.get('orderId'), email: f.get('email') });
-        if (j.status === 'approved' && j.downloadUrl) {
-          say(s, 'Payment approved. Your secure download is ready.', 'success');
-          const a = document.createElement('a'); a.href = j.downloadUrl; a.className = 'btn btn-primary dl-link'; a.textContent = 'Download Astro Prime (Windows ZIP)';
-          s.insertAdjacentElement('afterend', a);
-        } else if (j.status === 'rejected') say(s, 'This submission was not approved. Contact support with your order reference.', 'error');
-        else say(s, 'Payment is awaiting manual verification. Download is still locked.');
-      } catch (err) { say(s, err.message, 'error'); } finally { b.disabled = false; }
-    });
-  })();
 })();

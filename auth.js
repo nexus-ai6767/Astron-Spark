@@ -27,9 +27,11 @@
   }
   function showUser(u){
     user=u;
+    window.ASTRON_AUTH_STATE={user:u||null,client:client};
+    window.dispatchEvent(new CustomEvent('astron:auth-changed',{detail:{user:u||null,client:client}}));
     const signed=!!u;
     $('astron-account-open').textContent=signed?'My account':'Sign in';
-    $('astron-account-open-mobile').textContent=signed?'My account':'Sign in / Create account';
+    const mobileAccount=$('astron-account-open-mobile');if(mobileAccount)mobileAccount.textContent=signed?'My account':'Sign in / Create account';
     $('astron-auth-form').hidden=signed;$('astron-auth-google').hidden=signed;
     $('astron-auth-forgot').hidden=true;$('astron-auth-switch').hidden=true;
     $('astron-auth-signout').hidden=!signed;$('astron-auth-user').hidden=!signed;
@@ -37,6 +39,7 @@
     if(signed){$('astron-auth-title').textContent='Your ASTRON ID';$('astron-auth-sub').textContent='Your account is connected.';}
     else setMode('login');
   }
+  window.ASTRON_AUTH={getClient:()=>client,getUser:()=>user,open,close};
   async function init(){
     if(!configured){say('Account setup is not connected yet. Add your Supabase URL and public anon key in auth-config.js.',true);return;}
     if(!window.supabase||!window.supabase.createClient){say('Authentication library could not load. Check your internet connection and refresh.',true);return;}
@@ -45,7 +48,7 @@
     client.auth.onAuthStateChange((_event,session)=>showUser(session&&session.user));
   }
   $('astron-account-open').addEventListener('click',open);
-  $('astron-account-open-mobile').addEventListener('click',()=>{open();const m=$('mobile-nav');if(m)m.hidden=true;});
+  const mobileAccountButton=$('astron-account-open-mobile');if(mobileAccountButton)mobileAccountButton.addEventListener('click',()=>{open();const m=$('mobile-nav');if(m)m.hidden=true;});
   $('astron-auth-close').addEventListener('click',close);
   overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});
