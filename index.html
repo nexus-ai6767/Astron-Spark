@@ -802,54 +802,46 @@
   </div>
 </section>
 
-<!-- ================= PAYMENT ================= -->
+<!-- ================= ASTRO PRIME CHECKOUT ================= -->
 <section class="section" id="jarvis-pro-payment">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow"><span class="eyebrow-dot"></span>Astro Prime checkout</p>
       <h2>Activate <span class="grad">Astro Prime.</span></h2>
-      <p class="lead">One-time purchase of ₹950. Scan the QR code with any UPI app, then submit your reference for manual verification.</p>
+      <p class="lead">One-time purchase of ₹950. Pay securely using Razorpay. Your download unlocks after the payment is verified.</p>
     </div>
 
     <div class="pay-grid reveal">
       <div class="pay-card">
-        <p class="tier">UPI · fixed amount</p>
-        <div class="qr"><img src="jarvis-pro-qr.png" alt="UPI QR code for Astro Prime, ₹950" width="410" height="410" loading="lazy"></div>
-        <p class="pay-amount">₹950</p>
-        <p class="pay-upi" id="upiId">7387947607@ibl</p>
-        <button class="btn btn-ghost btn-sm" type="button" id="copyUpi">Copy UPI ID</button>
+        <p class="tier">Astro Prime · one-time</p>
+        <div class="pay-amount">₹950</div>
+        <p class="note">Secure checkout powered by Razorpay</p>
+        <ul class="pay-steps">
+          <li><b>1</b><span>Enter your name and email for your order receipt and download access.</span></li>
+          <li><b>2</b><span>Continue to Razorpay and choose an available payment method.</span></li>
+          <li><b>3</b><span>After verified payment, use your order reference and email to unlock your secure download.</span></li>
+        </ul>
       </div>
 
       <div class="pay-side">
-        <ol class="pay-steps">
-          <li><b>1</b><span>Pay exactly ₹950 to the UPI ID shown. Check the receiver before confirming.</span></li>
-          <li><b>2</b><span>After paying, submit your email and UPI transaction / reference ID below.</span></li>
-          <li><b>3</b><span>The payment is verified manually — a screenshot or form submission alone does not unlock the product.</span></li>
-          <li><b>4</b><span>Use the same email and order reference to check status. Approved orders get secure download access.</span></li>
-        </ol>
-
         <form id="proPaymentForm" class="form-card">
           <label for="proBuyerName">Your name</label>
           <input id="proBuyerName" name="buyerName" maxlength="100" required autocomplete="name" placeholder="Full name">
           <label for="proBuyerEmail">Email for delivery</label>
           <input id="proBuyerEmail" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com">
-          <label for="proPayerName">Name on UPI app <em>(optional)</em></label>
-          <input id="proPayerName" name="payerName" maxlength="100" placeholder="Payer name">
-          <label for="proUtr">UPI transaction / UTR ID</label>
-          <input id="proUtr" name="utr" required minlength="8" maxlength="80" pattern="[A-Za-z0-9\-]{8,80}" placeholder="Enter transaction reference">
-          <label class="checkline"><input type="checkbox" name="amountConfirmed" required> I paid ₹950 to the UPI ID shown above.</label>
-          <p class="note">By submitting, you agree to the <a class="inline-link" href="terms.html">Terms</a> and <a class="inline-link" href="refund.html">Refund policy</a>. See the <a class="inline-link" href="privacy.html">Privacy policy</a> for how your details are used.</p>
-          <button class="btn btn-primary" type="submit">Submit for verification</button>
-          <p id="proPaymentStatus" class="note" role="status" aria-live="polite">Payments are reviewed manually. Never share your UPI PIN, OTP or banking password.</p>
+          <label class="checkline"><input type="checkbox" name="termsAccepted" required> I agree to the <a class="inline-link" href="terms.html">Terms</a> and <a class="inline-link" href="refund.html">Refund policy</a>.</label>
+          <p class="note">Payments are processed by Razorpay. Never share your UPI PIN, OTP or banking password with anyone.</p>
+          <button class="btn btn-primary" type="submit">Pay ₹950 securely</button>
+          <p id="proPaymentStatus" class="note" role="status" aria-live="polite">You will be redirected to Razorpay’s secure checkout.</p>
         </form>
 
         <form id="proOrderStatusForm" class="form-card">
-          <p class="tier">Check order / download status</p>
+          <p class="tier">Your Astro Prime download</p>
           <label for="proOrderId">Order reference</label>
-          <input id="proOrderId" name="orderId" required maxlength="40" placeholder="Reference returned after submission">
-          <label for="proStatusEmail">Email used above</label>
+          <input id="proOrderId" name="orderId" required maxlength="40" placeholder="Reference shown after payment">
+          <label for="proStatusEmail">Email used at checkout</label>
           <input id="proStatusEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com">
-          <button class="btn btn-ghost" type="submit">Check status</button>
+          <button class="btn btn-ghost" type="submit">Check payment &amp; download</button>
           <p id="proOrderStatus" class="note" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -995,7 +987,9 @@
 <script src="auth-config.js" defer></script>
 <script src="auth.js" defer></script>
 <script src="core.js" defer></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script src="site-config.js" defer></script>
+<script src="payment-config.js" defer></script>
 <script src="i18n.js" defer></script>
 <script src="script.js" defer></script>
 <script src="fx.js" defer></script>

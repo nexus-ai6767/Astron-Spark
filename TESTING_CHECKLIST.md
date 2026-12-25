@@ -54,3 +54,16 @@
 - [ ] Node syntax checks pass for browser scripts and optional `server.js`.
 - [ ] `python update-site.py` updates release metadata using `private-release-staging/`.
 - [ ] Confirm existing Android public GitHub release asset is removed/privated separately if it must no longer be accessible by its old URL.
+
+## Astro Prime Razorpay checkout
+- [ ] Backend is deployed on HTTPS with persistent private order storage.
+- [ ] `payment-config.js` points to the deployed API `/api` base.
+- [ ] Razorpay Test Mode Key ID, Key Secret and webhook secret are set only in backend environment variables.
+- [ ] `order.paid` webhook is configured and its signing secret matches the backend environment.
+- [ ] Checkout always creates a server-side ₹950 INR order.
+- [ ] Successful checkout signature is verified server-side against the stored Razorpay order ID.
+- [ ] Payment is fetched from Razorpay and only `captured` payments unlock Astro Prime.
+- [ ] Altered signatures, order IDs, amounts, currencies and mismatched email/order lookups are rejected.
+- [ ] A paid order receives a short-lived secure download link; an unpaid order never receives one.
+- [ ] Actual Astro Prime ZIP is stored outside the public website repository at the configured private `PRODUCT_ZIP` path.
+- [ ] Test payment, webhook delivery, download, expiry and retry flows before switching to Live Mode.

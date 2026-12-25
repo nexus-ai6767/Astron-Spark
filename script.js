@@ -331,15 +331,6 @@
     check();
   })();
 
-  /* ---------- copy UPI id ---------- */
-  const copy = $('#copyUpi');
-  if (copy) copy.addEventListener('click', async () => {
-    const id = ($('#upiId') || {}).textContent || '';
-    try { await navigator.clipboard.writeText(id.trim()); copy.textContent = 'Copied ✓'; }
-    catch (_) { copy.textContent = 'Press Ctrl+C to copy'; const r = document.createRange(); r.selectNodeContents($('#upiId')); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-    setTimeout(() => (copy.textContent = 'Copy UPI ID'), 2000);
-  });
-
   /* ---------- custom build form (opens email client) ---------- */
   const contact = $('#contactForm');
   if (contact) contact.addEventListener('submit', e => {
@@ -350,9 +341,9 @@
     location.href = 'mailto:' + OWNER_EMAIL + '?subject=' + subject + '&body=' + body;
   });
 
-  /* ---------- manual payment client (talks to server.js /api) ---------- */
+  /* ---------- Razorpay Astro Prime checkout ---------- */
   (function payments() {
-    const API = window.ASTRON_PAYMENT_API || '/api';
+    const API = (window.ASTRON_PAYMENT_API || '/api').replace(/\/$/, '');
     const submit = $('#proPaymentForm'), statusForm = $('#proOrderStatusForm');
     async function request(path, data) {
       const r = await fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
@@ -360,31 +351,60 @@
       if (!r.ok) throw new Error(j.error || 'Request failed');
       return j;
     }
-    const say = (el, m, s) => { el.textContent = m; el.dataset.state = s || ''; };
+    const say = (el, message, state) => { if (el) { el.textContent = message; el.dataset.state = state || ''; } };
     if (submit) submit.addEventListener('submit', async e => {
       e.preventDefault();
-      const b = submit.querySelector('button[type=submit]'), s = $('#proPaymentStatus'), f = new FormData(submit);
-      b.disabled = true; say(s, 'Submitting securely…');
+      const button = submit.querySelector('button[type=submit]'), status = $('#proPaymentStatus'), data = new FormData(submit);
+      if (!window.Razorpay) { say(status, 'Razorpay Checkout could not load. Please refresh and try again.', 'error'); return; }
+      button.disabled = true; say(status, 'Creating your secure payment order…');
       try {
-        const j = await request('/orders', { buyerName: f.get('buyerName'), email: f.get('email'), payerName: f.get('payerName'), utr: f.get('utr'), amountConfirmed: f.get('amountConfirmed') === 'on' });
-        $('#proOrderId').value = j.orderId; $('#proStatusEmail').value = f.get('email');
-        say(s, 'Submitted. Save order reference ' + j.orderId + '. Your download stays locked while payment is reviewed.', 'success');
-      } catch (err) { say(s, err.message, 'error'); } finally { b.disabled = false; }
+        const order = await request('/orders/create', { buyerName: data.get('buyerName'), email: data.get('email') });
+        const checkout = new Razorpay({
+          key: order.keyId, amount: order.amount, currency: order.currency, name: 'ASTRON',
+          description: 'Astro Prime — one-time purchase', order_id: order.razorpayOrderId,
+          prefill: { name: data.get('buyerName'), email: data.get('email') },
+          notes: { product: 'Astro Prime', order_reference: order.orderRef },
+          theme: { color: '#168bff' },
+          handler: async function (response) {
+            say(status, 'Verifying your payment securely…');
+            try {
+              const verified = await request('/orders/verify', {
+                orderRef: order.orderRef,
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              });
+              $('#proOrderId').value = verified.orderRef;
+              $('#proStatusEmail').value = data.get('email');
+              say(status, 'Payment verified! Your order reference is ' + verified.orderRef + '. Use the download checker below.', 'success');
+              $('#proOrderStatusForm')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch (err) { say(status, err.message + ' Keep your payment ID and contact support if the amount was charged.', 'error'); }
+          },
+          modal: { ondismiss: function () { say(status, 'Checkout closed. If you completed a payment, use the order checker below after a moment.'); } }
+        });
+        checkout.on('payment.failed', function (response) {
+          const description = response?.error?.description || 'Payment was not completed.';
+          say(status, description + ' You can try again.', 'error');
+        });
+        checkout.open();
+      } catch (err) { say(status, err.message, 'error'); }
+      finally { button.disabled = false; }
     });
     if (statusForm) statusForm.addEventListener('submit', async e => {
       e.preventDefault();
-      const b = statusForm.querySelector('button[type=submit]'), s = $('#proOrderStatus'), f = new FormData(statusForm);
-      b.disabled = true; say(s, 'Checking order…');
+      const button = statusForm.querySelector('button[type=submit]'), status = $('#proOrderStatus'), data = new FormData(statusForm);
+      button.disabled = true; say(status, 'Checking payment status…');
       const old = statusForm.querySelector('.dl-link'); if (old) old.remove();
       try {
-        const j = await request('/orders/status', { orderId: f.get('orderId'), email: f.get('email') });
-        if (j.status === 'approved' && j.downloadUrl) {
-          say(s, 'Payment approved. Your secure download is ready.', 'success');
-          const a = document.createElement('a'); a.href = j.downloadUrl; a.className = 'btn btn-primary dl-link'; a.textContent = 'Download Astro Prime (Windows ZIP)';
-          s.insertAdjacentElement('afterend', a);
-        } else if (j.status === 'rejected') say(s, 'This submission was not approved. Contact support with your order reference.', 'error');
-        else say(s, 'Payment is awaiting manual verification. Download is still locked.');
-      } catch (err) { say(s, err.message, 'error'); } finally { b.disabled = false; }
+        const result = await request('/orders/status', { orderRef: data.get('orderId'), email: data.get('email') });
+        if (result.status === 'paid' && result.downloadUrl) {
+          say(status, 'Payment verified. Your secure Astro Prime download is ready.', 'success');
+          const link = document.createElement('a'); link.href = /^https?:\/\//i.test(result.downloadUrl) ? result.downloadUrl : API.replace(/\/api$/, '') + result.downloadUrl; link.className = 'btn btn-primary dl-link'; link.textContent = 'Download Astro Prime (Windows ZIP)';
+          status.insertAdjacentElement('afterend', link);
+        } else if (result.status === 'failed') say(status, 'This payment was not completed. You can start a new checkout.', 'error');
+        else say(status, 'Payment is still being confirmed. Please check again shortly.');
+      } catch (err) { say(status, err.message, 'error'); }
+      finally { button.disabled = false; }
     });
   })();
 })();

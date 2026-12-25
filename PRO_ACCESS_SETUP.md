@@ -6,7 +6,7 @@ This implementation extends the existing static website. Supabase Auth remains t
 - `index.html`, `style.css`, `script.js`: existing marketing site and download UI.
 - `auth.js`, `auth-config.js`: existing ASTRON ID Supabase Auth implementation.
 - `core.js`, `fx*.js`, `i18n.js`, `astron-assistant.js`: existing effects, localization and assistant; preserved.
-- `server.js`: optional Node-based website assistant service. Legacy UPI order endpoints and their admin-token authorization have been removed; Pro approval is managed by Supabase.
+- `server.js`: Node-based website assistant and Razorpay Astro Prime checkout/delivery service. Astro Prime checkout uses the `/api/orders/create`, `/api/orders/verify`, `/api/orders/status`, and `/api/razorpay/webhook` routes. Supabase Pro access requests in the authenticated download portal remain a separate entitlement workflow.
 
 ## 1. Apply database migration
 Open Supabase Dashboard → SQL Editor → New query. Paste and run `supabase/migrations/202612130001_astron_pro_access.sql`.
