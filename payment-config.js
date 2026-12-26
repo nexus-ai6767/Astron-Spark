@@ -1,2 +1,2 @@
-/* Set this to your deployed Node API base. Same-origin deployment can keep /api. */
-window.ASTRON_PAYMENT_API = window.ASTRON_PAYMENT_API || '/api';
+/* Cloudflare Worker API used by the ASTRON manual UPI checkout. */
+window.ASTRON_PAYMENT_API = 'https://astron-payment-api.astron6767.workers.dev';
