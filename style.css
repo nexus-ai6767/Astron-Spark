@@ -764,3 +764,19 @@ html[lang=hi] .eyebrow,html[lang=hi] .cmd-label{text-transform:none}
 .astron-auth-user{padding:16px;border:1px solid rgba(145,175,225,.2);border-radius:12px;color:#c9d8ef;overflow-wrap:anywhere}
 body.astron-auth-open{overflow:hidden}
 @media(max-width:520px){.astron-auth-card{padding:28px 22px;border-radius:19px}.astron-auth-card h2{font-size:26px}}
+
+
+/* ================= ASTRON PAY CHECKOUT ================= */
+.astron-pay-summary{position:relative;overflow:hidden;border:1px solid rgba(91,151,255,.28);background:radial-gradient(ellipse at 10% 0%,rgba(35,111,231,.2),transparent 55%),linear-gradient(155deg,rgba(12,25,48,.98),rgba(5,12,26,.99));}
+.astron-pay-brand{display:flex;align-items:center;gap:10px;margin-bottom:30px;color:#f5f8ff;font-size:13px;font-weight:800;letter-spacing:.18em}
+.astron-pay-mark{display:grid;place-items:center;width:32px;height:32px;border:1px solid rgba(93,166,255,.65);border-radius:9px;color:#8ec5ff;font-size:20px;box-shadow:0 0 22px rgba(47,123,255,.2)}
+.astron-pay-brand b{color:#75b6ff}
+.astron-pay-secure{margin-left:auto;color:#8ee9b5;font-size:9px;letter-spacing:.1em}
+.astron-pay-product{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 0;border-top:1px solid rgba(160,190,235,.15);border-bottom:1px solid rgba(160,190,235,.15)}
+.astron-pay-product strong,.astron-pay-product small{display:block}.astron-pay-product strong{font-size:17px;color:#f4f7ff}.astron-pay-product small{margin-top:5px;color:#9eafc9;font-size:12px}
+.astron-pay-included{padding:5px 8px;border:1px solid rgba(105,167,255,.25);border-radius:6px;color:#9acaff;font-size:9px;letter-spacing:.12em}
+.astron-pay-total{display:flex;justify-content:space-between;align-items:center;padding:23px 0 15px;color:#b9c8df;font-size:13px}.astron-pay-total strong{color:#fff;font-size:30px;letter-spacing:-.04em}.astron-pay-total strong small{font-size:11px;color:#91a7c6;letter-spacing:.08em}
+.astron-pay-methods{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}.astron-pay-methods span{padding:7px 10px;border:1px solid rgba(145,175,225,.2);border-radius:8px;background:rgba(255,255,255,.035);color:#c6d6ef;font-size:11px}
+.astron-pay-foot{display:block;margin-top:10px;color:#8294b1;font-size:10px;line-height:1.5}
+.astron-pay-submit{display:flex!important;align-items:center;justify-content:space-between;gap:15px;width:100%;min-height:54px;padding:0 18px!important}.astron-pay-submit b{font-size:14px}.astron-pay-provider{text-align:center;color:#8193b0;font-size:10px;margin:9px 0 0}
+@media(max-width:760px){.astron-pay-brand{margin-bottom:22px}.astron-pay-total strong{font-size:27px}}

@@ -13,3 +13,7 @@ Static site (HTML, CSS, vanilla JS). Upload every file in this folder to the roo
 
 ## ASTRON ID authentication
 See `AUTHENTICATION_SETUP.md` to connect the website's email/password, email verification, password reset and Google sign-in UI to Supabase. The site is not connected until you enter your own Supabase project URL and public anon key in `auth-config.js` and configure redirect/provider settings.
+
+
+## ASTRON Pay status
+The current website contains an ASTRON-branded, partner-ready checkout shell only. It is not connected to Razorpay or any other payment processor and cannot accept payments. See `ASTRON_PAY_BANK_PARTNER_SETUP.md` for the requirements to connect an eligible bank/acquiring partner.

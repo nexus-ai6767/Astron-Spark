@@ -127,6 +127,7 @@
   ]
 }
 </script>
+<link rel="stylesheet" href="christmas.css">
 </head>
 
 <body>
@@ -806,19 +807,23 @@
 <section class="section" id="jarvis-pro-payment">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Astro Prime checkout</p>
-      <h2>Activate <span class="grad">Astro Prime.</span></h2>
-      <p class="lead">One-time purchase of ₹950. Pay securely using Razorpay. Your download unlocks after the payment is verified.</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span>ASTRON PAY · SECURE CHECKOUT</p>
+      <h2>Checkout with <span class="grad">ASTRON Pay.</span></h2>
+      <p class="lead">ASTRON’s own checkout experience for Astro Prime. Payment activation is being prepared with an eligible banking or acquiring partner.</p>
     </div>
 
     <div class="pay-grid reveal">
-      <div class="pay-card">
-        <p class="tier">Astro Prime · one-time</p>
-        <div class="pay-amount">₹950</div>
-        <p class="note">Secure checkout powered by Razorpay</p>
+      <div class="pay-card astron-pay-summary">
+        <div class="astron-pay-brand"><span class="astron-pay-mark">A</span><span>ASTRON <b>PAY</b></span><span class="astron-pay-secure">● SECURE</span></div>
+        <p class="tier">ORDER SUMMARY</p>
+        <div class="astron-pay-product"><div><strong>Astro Prime</strong><small>Windows PC · One-time purchase</small></div><span class="astron-pay-included">DIGITAL</span></div>
+        <div class="astron-pay-total"><span>Total payable</span><strong>₹950 <small>INR</small></strong></div>
+        <p class="note">ASTRON Pay will connect to an approved banking or acquiring partner. This checkout is not accepting payments yet.</p>
+        <div class="astron-pay-methods" aria-label="Payment methods may be available at checkout"><span>UPI</span><span>Cards</span><span>Net Banking</span><span>Wallets*</span></div>
+        <small class="astron-pay-foot">*Payment methods depend on provider availability and your account configuration.</small>
         <ul class="pay-steps">
           <li><b>1</b><span>Enter your name and email for your order receipt and download access.</span></li>
-          <li><b>2</b><span>Continue to Razorpay and choose an available payment method.</span></li>
+          <li><b>2</b><span>Choose UPI, cards or net banking when ASTRON Pay is activated.</span></li>
           <li><b>3</b><span>After verified payment, use your order reference and email to unlock your secure download.</span></li>
         </ul>
       </div>
@@ -830,9 +835,10 @@
           <label for="proBuyerEmail">Email for delivery</label>
           <input id="proBuyerEmail" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com">
           <label class="checkline"><input type="checkbox" name="termsAccepted" required> I agree to the <a class="inline-link" href="terms.html">Terms</a> and <a class="inline-link" href="refund.html">Refund policy</a>.</label>
-          <p class="note">Payments are processed by Razorpay. Never share your UPI PIN, OTP or banking password with anyone.</p>
-          <button class="btn btn-primary" type="submit">Pay ₹950 securely</button>
-          <p id="proPaymentStatus" class="note" role="status" aria-live="polite">You will be redirected to Razorpay’s secure checkout.</p>
+          <p class="note">Never share your UPI PIN, OTP or banking password with anyone. ASTRON will never ask for these details.</p>
+          <button class="btn btn-primary astron-pay-submit" type="button" disabled aria-disabled="true"><span>Payments coming soon</span><b>₹950</b></button>
+          <p class="astron-pay-provider">ASTRON Pay · Banking partner integration pending</p>
+          <p id="proPaymentStatus" class="note" role="status" aria-live="polite">UPI · Cards · Net Banking will appear here after an approved payment partner is connected. No payment can be made yet.</p>
         </form>
 
         <form id="proOrderStatusForm" class="form-card">
@@ -987,7 +993,7 @@
 <script src="auth-config.js" defer></script>
 <script src="auth.js" defer></script>
 <script src="core.js" defer></script>
-<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
 <script src="site-config.js" defer></script>
 <script src="payment-config.js" defer></script>
 <script src="i18n.js" defer></script>
@@ -997,5 +1003,6 @@
 <script src="fx4.js" defer></script>
 <script src="fx2.js" defer></script>
 <script src="astron-assistant.js" defer></script>
+<script src="christmas.js" defer></script>
 </body>
 </html>

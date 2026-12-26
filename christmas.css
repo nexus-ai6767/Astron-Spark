@@ -1,0 +1,38 @@
+/* ASTRON holiday layer. Delete christmas.css, christmas.js and their two tags to remove it. */
+.xmas .logo{position:relative}
+.xmas .logo::after{content:"";position:absolute;left:-7px;top:50%;width:28px;height:24px;margin-top:-28px;transform:rotate(-18deg);pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 24'%3E%3Cpath d='M4 18C6 7 13 2 19 4c4 1.5 5 6 6 10l-4-3 1 7z' fill='%23e5383f'/%3E%3Crect x='2' y='16' width='23' height='6' rx='3' fill='%23fff'/%3E%3Ccircle cx='24.5' cy='14' r='3.3' fill='%23fff'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* string lights hanging under the top bar */
+.xmas-lights{position:absolute;left:22px;right:22px;top:100%;height:18px;display:flex;justify-content:space-between;pointer-events:none;overflow:hidden}
+.xmas-lights::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='18'%3E%3Cpath d='M0 0q17 9 34 0t34 0' fill='none' stroke='%235f7a9e' stroke-opacity='.6'/%3E%3C/svg%3E") repeat-x}
+.xmas-lights i{position:relative;width:7px;height:10px;margin-top:4px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:xmas-twinkle 2.8s ease-in-out infinite}
+.xmas-lights i:nth-child(4n+1){--c:#ff5a62}
+.xmas-lights i:nth-child(4n+2){--c:#ffd36b;animation-delay:-.7s}
+.xmas-lights i:nth-child(4n+3){--c:#3ddc97;animation-delay:-1.4s}
+.xmas-lights i:nth-child(4n){--c:#4fd1ff;animation-delay:-2.1s}
+@keyframes xmas-twinkle{50%{opacity:.4;box-shadow:0 0 3px 0 var(--c)}}
+
+#xmas-snow{position:fixed;inset:0;width:100%;height:100%;z-index:80;pointer-events:none}
+
+.xmas-greet{display:flex;width:fit-content;align-items:center;gap:8px;margin:0 0 14px;padding:6px 14px;border-radius:999px;
+  border:1px solid rgba(255,110,118,.4);background:rgba(229,56,63,.12);color:#ffe3e4;font-size:14px;font-weight:500}
+.xmas-greet .hi,:lang(hi) .xmas-greet .en{display:none}
+:lang(hi) .xmas-greet .hi{display:inline}
+.xmas-foot{display:block;width:fit-content;margin:24px auto}
+
+@media (prefers-reduced-motion:reduce){.xmas-lights i{animation:none}#xmas-snow{display:none}}
+@media print{.xmas-lights,#xmas-snow,.xmas-greet{display:none}}
+@media (min-width:900px){.xmas .hero{padding-top:calc(var(--nav-h) + clamp(60px,8vw,110px) - 44px)}}
+
+/* settled snow: a cap on the top bar and a drift along the foot of the page */
+.xmas .nav::before{content:"";position:absolute;left:24px;right:24px;top:-5px;height:11px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='11'%3E%3Cpath d='M0 6Q10 0 24 3T52 4Q66 0 80 3T104 3Q114 1 120 6Q112 10 104 7Q96 11 88 7Q72 8 62 7Q55 11 47 7Q30 8 20 7Q14 10 8 7Q3 8 0 6Z' fill='%23eef5ff'/%3E%3C/svg%3E") repeat-x}
+.xmas footer{position:relative;padding-bottom:70px}
+.xmas footer::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='60' preserveAspectRatio='none'%3E%3Cpath d='M0 34C50 8 100 18 150 30S250 46 300 22s80-4 100 12V60H0Z' fill='%23b9d3f5' opacity='.55'/%3E%3Cpath d='M0 46C60 26 110 48 180 42s90-22 150-6 50 10 70 10V60H0Z' fill='%23eef5ff'/%3E%3C/svg%3E") repeat-x bottom}
+
+.xmas-music{position:fixed;left:22px;bottom:74px;z-index:90;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,110,118,.45);
+  background:rgba(7,15,31,.82);color:#ffe3e4;font-size:13px;cursor:pointer;backdrop-filter:blur(10px)}
+@media (max-width:899px){.xmas-music{bottom:22px}}
+@media print{.xmas-music{display:none}}
