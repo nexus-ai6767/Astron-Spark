@@ -1,0 +1,17 @@
+ASTRO PRIME PACKAGE INTEGRATION
+================================
+
+The uploaded ASTRON_PRO_WITH_INSTALLER archive has been copied unchanged to:
+private-data/astro-prime-windows.zip
+
+The backend defaults PRODUCT_ZIP to:
+private-data/astro-prime-windows.zip
+
+IMPORTANT:
+- This file is paid digital content. Keep private-data outside the public website.
+- .gitignore excludes private-data/.
+- Deploy server.js plus private-data only to a private Node.js backend with persistent storage.
+- Deploy frontend assets separately to GitHub Pages/static hosting.
+- Set DATA_DIR and PRODUCT_ZIP to the actual private persistent paths on the backend.
+- The backend only serves a short-lived download link after admin approval.
+- This protects the download endpoint; it does not add an in-app license/entitlement check to the Windows application itself.

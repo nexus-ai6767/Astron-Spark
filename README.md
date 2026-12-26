@@ -17,3 +17,7 @@ See `AUTHENTICATION_SETUP.md` to connect the website's email/password, email ver
 
 ## ASTRON Pay status
 The current website contains an ASTRON-branded, partner-ready checkout shell only. It is not connected to Razorpay or any other payment processor and cannot accept payments. See `ASTRON_PAY_BANK_PARTNER_SETUP.md` for the requirements to connect an eligible bank/acquiring partner.
+
+
+## UPI QR checkout (₹599)
+The Astro Prime checkout currently displays a fixed-amount UPI QR and UPI intent. This is not automatic payment verification: do not unlock downloads from screenshots or customer-entered UTRs. Read `ASTRON_PAY_BANK_PARTNER_SETUP.md` before publishing; confirm the account is authorised for commercial collections.

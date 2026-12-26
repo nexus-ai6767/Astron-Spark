@@ -4,7 +4,7 @@ The manual UPI/UTR flow has been replaced by Razorpay Standard Checkout. The web
 
 ## What the integration does
 
-- Creates a Razorpay order on the server for the fixed Astro Prime price (₹950 / 95000 paise). The browser cannot set the amount.
+- Creates a Razorpay order on the server for the fixed Astro Prime price (₹599 / 59900 paise). The browser cannot set the amount.
 - Opens Razorpay Standard Checkout using the public Key ID.
 - Verifies the Checkout HMAC signature on the server using the original order ID stored in the server order record.
 - Fetches the payment from Razorpay and only marks the order paid when its status is `captured` and amount/currency/order match.
@@ -37,7 +37,7 @@ The manual UPI/UTR flow has been replaced by Razorpay Standard Checkout. The web
 ## Test checklist
 
 - Missing Razorpay credentials: order creation fails safely; no checkout is opened.
-- Order creation always uses ₹950 and INR.
+- Order creation always uses ₹599 and INR.
 - Tampered amount, order ID, email or signature is rejected.
 - An authorized but uncaptured payment does not unlock the download.
 - Duplicate verification/webhook delivery does not create duplicate orders or alter the amount.

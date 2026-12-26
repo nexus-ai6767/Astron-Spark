@@ -1,3 +1,5 @@
 node_modules/
 .env
 private-data/
+*.env
+!.env.example

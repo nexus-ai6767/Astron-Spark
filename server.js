@@ -5,6 +5,7 @@ const rateLimit = require('express-rate-limit');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const nodemailer = require('nodemailer');
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
@@ -15,7 +16,15 @@ const SITE_ORIGIN = (process.env.SITE_ORIGIN || '').replace(/\/$/, '');
 const KEY_ID = process.env.RAZORPAY_KEY_ID || '';
 const KEY_SECRET = process.env.RAZORPAY_KEY_SECRET || '';
 const WEBHOOK_SECRET = process.env.RAZORPAY_WEBHOOK_SECRET || '';
-const PRICE_PAISE = Number(process.env.ASTRO_PRIME_PRICE_PAISE || 95000);
+const ADMIN_APPROVAL_TOKEN = process.env.ADMIN_APPROVAL_TOKEN || '';
+const PAYMENT_NOTIFY_EMAIL = process.env.PAYMENT_NOTIFY_EMAIL || 'astron6767@gmail.com';
+const SMTP_HOST = process.env.SMTP_HOST || '';
+const SMTP_PORT = Number(process.env.SMTP_PORT || 587);
+const SMTP_SECURE = process.env.SMTP_SECURE === 'true';
+const SMTP_USER = process.env.SMTP_USER || '';
+const SMTP_PASS = process.env.SMTP_PASS || '';
+const mailConfigured = !!(SMTP_HOST && SMTP_USER && SMTP_PASS);
+const PRICE_PAISE = Number(process.env.ASTRO_PRIME_PRICE_PAISE || 59900);
 const CURRENCY = 'INR';
 const razorpayConfigured = !!(KEY_ID && KEY_SECRET);
 async function razorpayRequest(endpoint, method = 'GET', payload) {
@@ -65,6 +74,28 @@ function saveOrders(orders) {
 }
 function clean(value, max = 254) { return typeof value === 'string' ? value.trim().slice(0, max) : ''; }
 function validEmail(value) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value); }
+function escapeHtml(value) {
+  return String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+async function sendPaymentNotice(order) {
+  if (!mailConfigured) throw new Error('Email notification is not configured.');
+  const transporter = nodemailer.createTransport({ host: SMTP_HOST, port: SMTP_PORT, secure: SMTP_SECURE, auth: { user: SMTP_USER, pass: SMTP_PASS } });
+  const subject = `ASTRON Pay: ₹599 payment submitted — ${order.orderRef}`;
+  const text = `Astro Prime UPI payment submitted for manual verification.\\nOrder: ${order.orderRef}\\nName: ${order.buyerName}\\nCustomer email: ${order.email}\\nAmount: INR 599\\nUPI reference supplied: ${order.utr}\\nSubmitted: ${order.createdAt}\\n\\nVerify the actual credit in the merchant account before approving.`;
+  const html = `<h2>ASTRON Pay — payment submitted</h2><p>Astro Prime UPI payment submitted for manual verification.</p><p><b>Order:</b> ${escapeHtml(order.orderRef)}<br><b>Name:</b> ${escapeHtml(order.buyerName)}<br><b>Customer email:</b> ${escapeHtml(order.email)}<br><b>Amount:</b> INR 599<br><b>UPI reference supplied:</b> ${escapeHtml(order.utr)}<br><b>Submitted:</b> ${escapeHtml(order.createdAt)}</p><p><b>Verify the actual credit in the merchant account before approving.</b></p>`;
+  await transporter.sendMail({ from: SMTP_USER, to: PAYMENT_NOTIFY_EMAIL, subject, text, html });
+}
+function requireAdmin(req, res) {
+  const token = clean(req.get('x-astron-admin-token'), 256);
+  const expected = Buffer.from(ADMIN_APPROVAL_TOKEN);
+  const supplied = Buffer.from(token);
+  if (!ADMIN_APPROVAL_TOKEN || !token || expected.length !== supplied.length || !crypto.timingSafeEqual(expected, supplied)) {
+    res.status(401).json({ error: 'Administrator authentication failed.' });
+    return false;
+  }
+  return true;
+}
+
 function safeEqualHex(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || !/^[a-f0-9]+$/i.test(a) || !/^[a-f0-9]+$/i.test(b)) return false;
   const aa = Buffer.from(a, 'hex'), bb = Buffer.from(b, 'hex');
@@ -85,6 +116,61 @@ function markPaid(order, paymentId) {
   order.downloadToken = null;
   order.downloadTokenExpiresAt = null;
 }
+
+
+// Manual UPI payment requests: notification email plus explicit administrator approval.
+app.post('/api/manual-orders/create', async (req, res) => {
+  if (!mailConfigured) return res.status(503).json({ error: 'Payment email notifications are not configured yet.' });
+  const buyerName = clean(req.body?.buyerName, 100);
+  const email = clean(req.body?.email).toLowerCase();
+  const utr = clean(req.body?.utr, 40);
+  if (!buyerName || !validEmail(email)) return res.status(400).json({ error: 'Enter your name and a valid email address.' });
+  if (!utr || !/^[A-Za-z0-9-]{8,40}$/.test(utr)) return res.status(400).json({ error: 'Enter the UPI transaction reference shown by your payment app.' });
+  try {
+    const orders = loadOrders();
+    const orderRef = crypto.randomBytes(8).toString('hex').toUpperCase();
+    const order = { orderRef, buyerName, email, utr, amount: 59900, currency: CURRENCY, status: 'pending_manual', paymentMethod: 'upi_manual', createdAt: new Date().toISOString(), paymentId: null, paidAt: null, downloadToken: null, downloadTokenExpiresAt: null };
+    orders.push(order);
+    saveOrders(orders);
+    try { await sendPaymentNotice(order); }
+    catch (mailError) {
+      order.notificationFailed = true;
+      saveOrders(orders);
+      console.error('Payment notification email failed:', mailError.message);
+      return res.status(503).json({ error: 'Request saved but owner email failed. Contact support with reference ' + orderRef + '.' });
+    }
+    return res.status(201).json({ orderRef, status: 'pending_manual', message: 'Payment submitted for manual verification.' });
+  } catch (error) {
+    console.error('Manual payment request failed:', error.message);
+    return res.status(503).json({ error: 'Could not submit payment request.' });
+  }
+});
+
+app.post('/api/manual-orders/admin', (req, res) => {
+  if (!requireAdmin(req, res)) return;
+  const orderRef = clean(req.body?.orderRef, 40).toUpperCase();
+  const action = clean(req.body?.action, 12);
+  if (!orderRef || !['approve', 'reject'].includes(action)) return res.status(400).json({ error: 'Provide an order reference and approve/reject action.' });
+  try {
+    const orders = loadOrders();
+    const order = orders.find(item => item.orderRef === orderRef && item.paymentMethod === 'upi_manual');
+    if (!order) return res.status(404).json({ error: 'Manual payment order not found.' });
+    if (order.status !== 'pending_manual') return res.status(409).json({ error: 'This order has already been reviewed.' });
+    if (action === 'approve') {
+      order.status = 'paid';
+      order.paymentId = 'manual-upi-' + order.orderRef;
+      order.paidAt = new Date().toISOString();
+    } else {
+      order.status = 'rejected';
+      order.rejectedAt = new Date().toISOString();
+    }
+    saveOrders(orders);
+    return res.json({ ok: true, orderRef, status: order.status, email: order.email });
+  } catch (error) {
+    console.error('Manual order review failed:', error.message);
+    return res.status(503).json({ error: 'Could not update the order.' });
+  }
+});
 
 // Razorpay sends the raw body for webhook signature validation. Keep this route before express.json().
 app.post('/api/razorpay/webhook', express.raw({ type: 'application/json', limit: '256kb' }), (req, res) => {
@@ -123,7 +209,7 @@ app.post('/api/assistant', async (req, res) => {
     let answer = 'I do not have a verified answer to that specific question in the published website information yet. I can explain ASTRON’s listed features, getting started, or published pricing.';
     if (/what is astron|about astron|what does astron do/.test(q)) answer = 'ASTRON is presented on this website as a personal AI system focused on voice, vision, automation, memory and local intelligence, designed to run on your own machine.';
     else if (/feature|capabilit|what can it do|voice|vision|memory|automation/.test(q)) answer = 'The website highlights voice assistance, vision tools, automation, memory and local AI. Exact capabilities depend on the specific ASTRON build and its configured components.';
-    else if (/price|pricing|cost|free|₹|payment/.test(q)) answer = 'Astro Prime is listed at ₹950 as a one-time purchase. Check the Astro Prime checkout section for current payment details.';
+    else if (/price|pricing|cost|free|₹|payment/.test(q)) answer = 'Astro Prime is listed at ₹599 as a one-time purchase. Check the Astro Prime checkout section for current payment details.';
     else if (/get started|install|installation|download|how do i start/.test(q)) answer = 'Use the Get Started buttons and follow the instructions on the relevant ASTRON page. Check the published requirements and choose the package that matches your device.';
     return res.json({ answer, mode: 'guide' });
   }
@@ -147,7 +233,7 @@ app.post('/api/orders/create', async (req, res) => {
   const buyerName = clean(req.body?.buyerName, 100);
   const email = clean(req.body?.email).toLowerCase();
   if (!buyerName || !validEmail(email)) return res.status(400).json({ error: 'Enter your name and a valid email address.' });
-  if (!Number.isSafeInteger(PRICE_PAISE) || PRICE_PAISE !== 95000) return res.status(503).json({ error: 'The Astro Prime price configuration is invalid.' });
+  if (!Number.isSafeInteger(PRICE_PAISE) || PRICE_PAISE !== 59900) return res.status(503).json({ error: 'The Astro Prime price configuration is invalid.' });
   try {
     const orderRef = crypto.randomBytes(10).toString('hex').toUpperCase();
     const razorpayOrder = await razorpayRequest('/orders', 'POST', { amount: PRICE_PAISE, currency: CURRENCY, receipt: 'astro_' + orderRef.toLowerCase(), notes: { product: 'Astro Prime', order_reference: orderRef, buyer_email: email } });

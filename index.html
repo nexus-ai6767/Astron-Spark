@@ -74,7 +74,7 @@
         {
           "@type": "Offer",
           "name": "Astro Prime (Windows PC)",
-          "price": "950",
+          "price": "599",
           "priceCurrency": "INR"
         }
       ]
@@ -571,7 +571,7 @@
 
       <article class="price-card pro reveal">
         <p class="tier">Astro Prime · Windows PC</p>
-        <p class="price">₹950 <small>one-time</small></p>
+        <p class="price">₹599 <small>one-time</small></p>
         <p class="price-note">The full application — Vision, Voice, Smart Command Engine, Serious Mode, local AI and OCR.</p>
         <ul class="ticks">
           <li>Advanced workflows</li><li>Custom integrations</li><li>Advanced HUD</li><li>Device automation</li><li>Priority configuration</li>
@@ -605,7 +605,7 @@
           <a class="btn btn-primary" href="JARVIS_PC_RELEASE.zip" download>Start free</a>
         </div>
         <div class="pick-card" data-result="pro" hidden>
-          <p class="tier">Astro Prime · ₹950 one-time</p>
+          <p class="tier">Astro Prime · ₹599 one-time</p>
           <p>The full Windows application: Vision, Voice, Smart Command Engine, Serious Mode, local AI and OCR, with advanced workflows and device automation.</p>
           <a class="btn btn-primary" href="#jarvis-pro-payment">Buy Astro Prime</a>
         </div>
@@ -624,7 +624,7 @@
           <caption class="sr-only">Astro Nova, Astro and Astro Prime compared</caption>
           <thead><tr><th scope="col">Compare</th><th scope="col" data-col="core">Astro Nova</th><th scope="col" data-col="starter">Astro</th><th scope="col" data-col="pro">Astro Prime</th></tr></thead>
           <tbody>
-            <tr class="price-row"><th scope="row">Price</th><td data-col="core">₹0</td><td data-col="starter">₹0</td><td data-col="pro">₹950 one-time</td></tr>
+            <tr class="price-row"><th scope="row">Price</th><td data-col="core">₹0</td><td data-col="starter">₹0</td><td data-col="pro">₹599 one-time</td></tr>
             <tr><th scope="row">Best for</th><td data-col="core">Experimenting with your own assistant</td><td data-col="starter">Learning the foundations</td><td data-col="pro">The full application</td></tr>
             <tr><th scope="row">Voice</th><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="starter"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
             <tr><th scope="row">Local AI / Ollama</th><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="starter"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
@@ -807,48 +807,59 @@
 <section class="section" id="jarvis-pro-payment">
   <div class="container">
     <div class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>ASTRON PAY · SECURE CHECKOUT</p>
+      <p class="eyebrow"><span class="eyebrow-dot"></span>ASTRON PAY · UPI CHECKOUT</p>
       <h2>Checkout with <span class="grad">ASTRON Pay.</span></h2>
-      <p class="lead">ASTRON’s own checkout experience for Astro Prime. Payment activation is being prepared with an eligible banking or acquiring partner.</p>
+      <p class="lead">Pay ₹599 using UPI. Scan the QR code with a supported UPI app; the amount is prefilled where the app supports UPI payment intents.</p>
     </div>
 
     <div class="pay-grid reveal">
       <div class="pay-card astron-pay-summary">
-        <div class="astron-pay-brand"><span class="astron-pay-mark">A</span><span>ASTRON <b>PAY</b></span><span class="astron-pay-secure">● SECURE</span></div>
+        <div class="astron-pay-brand"><span class="astron-pay-mark">A</span><span>ASTRON <b>PAY</b></span><span class="astron-pay-secure">● UPI</span></div>
         <p class="tier">ORDER SUMMARY</p>
         <div class="astron-pay-product"><div><strong>Astro Prime</strong><small>Windows PC · One-time purchase</small></div><span class="astron-pay-included">DIGITAL</span></div>
-        <div class="astron-pay-total"><span>Total payable</span><strong>₹950 <small>INR</small></strong></div>
-        <p class="note">ASTRON Pay will connect to an approved banking or acquiring partner. This checkout is not accepting payments yet.</p>
-        <div class="astron-pay-methods" aria-label="Payment methods may be available at checkout"><span>UPI</span><span>Cards</span><span>Net Banking</span><span>Wallets*</span></div>
-        <small class="astron-pay-foot">*Payment methods depend on provider availability and your account configuration.</small>
+        <div class="astron-pay-total"><span>Total payable</span><strong>₹599 <small>INR</small></strong></div>
+        <div class="astron-upi-qr-wrap">
+          <img class="astron-upi-qr" src="astron-pay-upi-599.png" alt="ASTRON Pay UPI QR code for ₹599" width="280" height="280">
+          <strong>Scan to pay ₹599</strong>
+          <small>Open your UPI app and confirm that ₹599 is shown before approving payment.</small>
+          <a class="btn btn-primary astron-pay-submit" href="upi://pay?pa=7387947607%40axl&amp;pn=JYOTI%20RAJENDRA%20PATIL&amp;mc=0000&amp;mode=02&amp;purpose=00&amp;am=599.00&amp;cu=INR&amp;tn=ASTRON%20Astro%20Prime"><span>Pay ₹599 with UPI</span></a>
+        </div>
+        <p class="note">UPI QR payments are not automatically verified by this static website. Astro Prime access will remain locked until the account holder independently confirms the payment.</p>
+        <form id="manualUpiRequestForm" class="form-card" style="margin-top:1rem">
+          <p class="tier">ALREADY PAID? REQUEST VERIFICATION</p>
+          <label for="upiBuyerName">Your name</label>
+          <input id="upiBuyerName" name="buyerName" required maxlength="100" autocomplete="name" placeholder="Full name">
+          <label for="upiBuyerEmail">Your email address</label>
+          <input id="upiBuyerEmail" name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+          <label for="upiBuyerUtr">UPI transaction reference</label>
+          <input id="upiBuyerUtr" name="utr" required maxlength="40" pattern="[A-Za-z0-9-]{8,40}" placeholder="Reference from your UPI app">
+          <label class="note"><input type="checkbox" id="upiPaidConfirm" required> I have completed the ₹599 payment and checked the recipient.</label>
+          <button class="btn btn-primary" type="submit">Submit payment for verification</button>
+          <p id="manualUpiRequestStatus" class="note" role="status" aria-live="polite">After submission, the account holder will verify the actual transaction before approving access.</p>
+        </form>
+        <div class="astron-pay-methods" aria-label="Payment method"><span>UPI</span></div>
         <ul class="pay-steps">
-          <li><b>1</b><span>Enter your name and email for your order receipt and download access.</span></li>
-          <li><b>2</b><span>Choose UPI, cards or net banking when ASTRON Pay is activated.</span></li>
-          <li><b>3</b><span>After verified payment, use your order reference and email to unlock your secure download.</span></li>
+          <li><b>1</b><span>Scan the QR code or tap Pay ₹599 with UPI.</span></li>
+          <li><b>2</b><span>Check that the payee and ₹599 amount are correct in your UPI app before paying.</span></li>
+          <li><b>3</b><span>Wait for the account holder to verify the transaction. A screenshot or self-entered UTR is not proof of payment.</span></li>
         </ul>
       </div>
 
       <div class="pay-side">
-        <form id="proPaymentForm" class="form-card">
-          <label for="proBuyerName">Your name</label>
-          <input id="proBuyerName" name="buyerName" maxlength="100" required autocomplete="name" placeholder="Full name">
-          <label for="proBuyerEmail">Email for delivery</label>
-          <input id="proBuyerEmail" name="email" type="email" maxlength="254" required autocomplete="email" placeholder="you@example.com">
-          <label class="checkline"><input type="checkbox" name="termsAccepted" required> I agree to the <a class="inline-link" href="terms.html">Terms</a> and <a class="inline-link" href="refund.html">Refund policy</a>.</label>
-          <p class="note">Never share your UPI PIN, OTP or banking password with anyone. ASTRON will never ask for these details.</p>
-          <button class="btn btn-primary astron-pay-submit" type="button" disabled aria-disabled="true"><span>Payments coming soon</span><b>₹950</b></button>
-          <p class="astron-pay-provider">ASTRON Pay · Banking partner integration pending</p>
-          <p id="proPaymentStatus" class="note" role="status" aria-live="polite">UPI · Cards · Net Banking will appear here after an approved payment partner is connected. No payment can be made yet.</p>
-        </form>
-
+        <div class="form-card">
+          <p class="tier">PAYMENT SAFETY</p>
+          <p class="note">Only pay if the payee details shown in your UPI app match the account holder you intended to pay. If the name or amount is different, cancel the payment.</p>
+          <p class="note">Never share your UPI PIN, OTP or banking password. ASTRON will never ask for these details.</p>
+          <p id="proPaymentStatus" class="note" role="status" aria-live="polite">Status: payment confirmation is manual and pending. This page cannot detect a successful UPI transfer.</p>
+        </div>
         <form id="proOrderStatusForm" class="form-card">
-          <p class="tier">Your Astro Prime download</p>
+          <p class="tier">YOUR ASTRO PRIME DOWNLOAD</p>
           <label for="proOrderId">Order reference</label>
-          <input id="proOrderId" name="orderId" required maxlength="40" placeholder="Reference shown after payment">
-          <label for="proStatusEmail">Email used at checkout</label>
+          <input id="proOrderId" name="orderId" required maxlength="40" placeholder="Reference provided after verification">
+          <label for="proStatusEmail">Email used for your order</label>
           <input id="proStatusEmail" name="email" type="email" required maxlength="254" placeholder="you@example.com">
           <button class="btn btn-ghost" type="submit">Check payment &amp; download</button>
-          <p id="proOrderStatus" class="note" role="status" aria-live="polite"></p>
+          <p id="proOrderStatus" class="note" role="status" aria-live="polite">Download access is available only after the payment has been verified and your order has been activated.</p>
         </form>
       </div>
     </div>
@@ -997,7 +1008,7 @@
 <script src="site-config.js" defer></script>
 <script src="payment-config.js" defer></script>
 <script src="i18n.js" defer></script>
-<script src="script.js" defer></script>
+<script src="script.js" defer></script>\n<script src="astron-pay-manual.js" defer></script>
 <script src="fx.js" defer></script>
 <script src="fx3.js" defer></script>
 <script src="fx4.js" defer></script>

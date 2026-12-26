@@ -2,7 +2,7 @@
   "name": "astron-razorpay-payment-delivery",
   "version": "1.0.0",
   "private": true,
-  "description": "Razorpay checkout and verified Astro Prime digital delivery",
+  "description": "ASTRON UPI manual payment review and verified Astro Prime digital delivery",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -13,6 +13,7 @@
   "dependencies": {
     "express": "^4.21.2",
     "helmet": "^8.0.0",
-    "express-rate-limit": "^7.5.0"
+    "express-rate-limit": "^7.5.0",
+    "nodemailer": "^6.10.1"
   }
 }

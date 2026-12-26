@@ -60,7 +60,7 @@
 - [ ] `payment-config.js` points to the deployed API `/api` base.
 - [ ] Razorpay Test Mode Key ID, Key Secret and webhook secret are set only in backend environment variables.
 - [ ] `order.paid` webhook is configured and its signing secret matches the backend environment.
-- [ ] Checkout always creates a server-side ₹950 INR order.
+- [ ] Checkout always creates a server-side ₹599 INR order.
 - [ ] Successful checkout signature is verified server-side against the stored Razorpay order ID.
 - [ ] Payment is fetched from Razorpay and only `captured` payments unlock Astro Prime.
 - [ ] Altered signatures, order IDs, amounts, currencies and mismatched email/order lookups are rejected.
