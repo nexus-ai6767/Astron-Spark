@@ -9,7 +9,7 @@
   let voiceEnabled=false, hasWelcomed=false, recognition=null, listening=false;
   const welcomeText='Hello! I am the ASTRON website guide. Ask me about ASTRON, its features, getting started, or the information published on this website.';
   const knowledge=[
-    {keys:['founder','who made astron','who created astron','your team','team member'],answer:'ASTRON was founded by Vedant and Anuneet. Yog and Rudransh are members of the team.'},
+    {keys:['founder','who made astron','who created astron','your team','team member'],answer:'ASTRON was founded by Vedant and Anuneet. Yog, Rudransh and Sarthak are members of the team.'},
     {keys:['what is astron','about astron','tell me about astron','what does astron do'],answer:'ASTRON is presented on this website as a cinematic personal AI system focused on voice, vision, automation, memory and local intelligence. The site describes it as designed to run on your own machine.'},
     {keys:['feature','capabilities','what can it do','voice','vision','memory','automation'],answer:'The website highlights voice assistance, vision tools, automation, memory and local AI. Exact capabilities depend on the specific ASTRON build and its configured components. Explore the feature sections on this page for the published details.'},
     {keys:['get started','getting started','install','installation','how do i start','download'],answer:'Use the Get Started buttons and follow the instructions on the relevant ASTRON page. Before installing, check the published requirements and make sure you choose the correct package for your device.'},
