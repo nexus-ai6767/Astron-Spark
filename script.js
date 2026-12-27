@@ -4,7 +4,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const OWNER_EMAIL = 'jyotipatil9476@gmail.com';
+  const OWNER_EMAIL = 'astron6767@gmail.com';
 
   /* ---------- footer year ---------- */
   const yr = $('#year'); if (yr) yr.textContent = new Date().getFullYear();

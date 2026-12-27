@@ -87,7 +87,7 @@
           "name": "Does ASTRON send my data to the cloud?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Not by default. ASTRON is built to run against a local model through Ollama, so conversations and commands stay on your machine unless you choose to connect an external service."
+            "text": "The AI model runs on your machine through Ollama. Voice recognition is different: it uses Google’s online service, so your spoken audio is sent to Google. Type your commands if you want to avoid that."
           }
         },
         {
@@ -164,6 +164,7 @@
   <a href="#downloads">Downloads</a>
   <a href="#faq">FAQ</a>
   <a href="docs.html">Docs &amp; release notes</a>
+  <a href="#team">Team</a>
   <a href="#custom">Custom build</a>
   <button type="button" class="lang-toggle wide" id="langToggleM" aria-label="Switch language to Hindi"><span>हिन्दी में देखें</span></button>
   <button type="button" class="btn btn-ghost" id="astron-account-open-mobile">Sign in / Create account</button>
@@ -498,10 +499,10 @@
     </div>
 
     <ol class="steps" data-stagger>
-      <li class="card reveal"><span class="step-num">01</span><h3>Download</h3><p>Get the ASTRON PC release and extract it to a folder you control.</p><code>JARVIS_PC_RELEASE.zip</code></li>
+      <li class="card reveal"><span class="step-num">01</span><h3>Download</h3><p>Get the ASTRON PC release and extract it to a folder you control.</p><code>Astro_Nova.zip</code></li>
       <li class="card reveal"><span class="step-num">02</span><h3>Prerequisites</h3><p>Install Python 3.11+ and Ollama, then pull the local model the release uses.</p><code>ollama pull qwen2.5:1.5b</code></li>
       <li class="card reveal"><span class="step-num">03</span><h3>Install</h3><p>Double-click the installer to add the required Python packages.</p><code>install.bat</code></li>
-      <li class="card reveal"><span class="step-num">04</span><h3>Launch</h3><p>Start ASTRON, allow microphone and camera permissions, then test a command.</p><code>start_jarvis.bat</code></li>
+      <li class="card reveal"><span class="step-num">04</span><h3>Launch</h3><p>Start ASTRON, allow microphone and camera permissions, then test a command.</p><code>start_astro_nova.bat</code></li>
     </ol>
   </div>
 </section>
@@ -555,7 +556,7 @@
         <ul class="ticks">
           <li>Local AI integration</li><li>Voice commands</li><li>Basic memory</li><li>Desktop interface</li><li>Community support</li>
         </ul>
-        <a href="JARVIS_PC_RELEASE.zip" class="btn btn-ghost" download>Start free</a>
+        <a href="Astro_Nova.zip" class="btn btn-ghost" download>Start free</a>
       </article>
 
       <article class="price-card featured reveal" id="starter">
@@ -566,7 +567,7 @@
         <ul class="ticks">
           <li>Voice assistant</li><li>Local AI / Ollama</li><li>Notes + memory</li><li>Basic PC commands</li><li>Futuristic desktop HUD</li>
         </ul>
-        <a href="JARVIS_STARTER.zip" class="btn btn-primary" download>Download Astro</a>
+        <a href="Astro.zip" class="btn btn-primary" download>Download Astro</a>
       </article>
 
       <article class="price-card pro reveal">
@@ -576,7 +577,7 @@
         <ul class="ticks">
           <li>Advanced workflows</li><li>Custom integrations</li><li>Advanced HUD</li><li>Device automation</li><li>Priority configuration</li>
         </ul>
-        <a href="#jarvis-pro-payment" class="btn btn-ghost">Buy Astro Prime</a>
+        <a href="#astro-prime-payment" class="btn btn-ghost">Buy Astro Prime</a>
       </article>
     </div>
 
@@ -597,17 +598,17 @@
         <div class="pick-card" data-result="starter" hidden>
           <p class="tier">Astro · ₹0</p>
           <p>The beginner edition. Learn the foundations of a personal AI assistant: voice, local AI through Ollama, notes and memory, and basic PC commands. Needs Python 3.11+ and Ollama.</p>
-          <a class="btn btn-primary" href="JARVIS_STARTER.zip" download>Download Astro</a>
+          <a class="btn btn-primary" href="Astro.zip" download>Download Astro</a>
         </div>
         <div class="pick-card" data-result="core" hidden>
           <p class="tier">Astro Nova · ₹0</p>
           <p>The community version for experimenting with your own AI assistant on a 64-bit Windows PC with Python 3.11+ and Ollama.</p>
-          <a class="btn btn-primary" href="JARVIS_PC_RELEASE.zip" download>Start free</a>
+          <a class="btn btn-primary" href="Astro_Nova.zip" download>Start free</a>
         </div>
         <div class="pick-card" data-result="pro" hidden>
           <p class="tier">Astro Prime · ₹599 one-time</p>
           <p>The full Windows application: Vision, Voice, Smart Command Engine, Serious Mode, local AI and OCR, with advanced workflows and device automation.</p>
-          <a class="btn btn-primary" href="#jarvis-pro-payment">Buy Astro Prime</a>
+          <a class="btn btn-primary" href="#astro-prime-payment">Buy Astro Prime</a>
         </div>
         <div class="pick-card" data-result="android" hidden>
           <p class="tier">ASTRON for Android</p>
@@ -728,12 +729,12 @@
           <div><span class="rec-badge rec-win">Recommended for your device</span><h3>ASTRON PC release</h3><p>The full Windows desktop app — voice, gestures, memory and local AI.</p></div>
         </div>
         <dl class="dl-meta">
-          <div><dt>Updated</dt><dd data-date="JARVIS_PC_RELEASE.zip">6 Sep 2026</dd></div>
-          <div><dt>Size</dt><dd data-size="JARVIS_PC_RELEASE.zip">21.6 KB</dd></div>
+          <div><dt>Updated</dt><dd data-date="Astro_Nova.zip">27 Dec 2026</dd></div>
+          <div><dt>Size</dt><dd data-size="Astro_Nova.zip">21.1 KB</dd></div>
           <div><dt>Requires</dt><dd>64-bit Windows · Python 3.11+ · Ollama</dd></div>
         </dl>
-        <div class="dl-hash"><span>SHA-256</span><code data-sha="JARVIS_PC_RELEASE.zip">a22d46b820222f35912ad125cdf2e29a8fb4e9e4cbb2889a3936f418f5bf8a79</code><button type="button" class="copy-btn" data-copy-sha>Copy</button></div>
-        <a class="btn btn-primary btn-sm" href="JARVIS_PC_RELEASE.zip" download>Download</a>
+        <div class="dl-hash"><span>SHA-256</span><code data-sha="Astro_Nova.zip">a4439fd20d605e2b0c64d755a423bf20f7e7ee13508fbad868395642ddff61b2</code><button type="button" class="copy-btn" data-copy-sha>Copy</button></div>
+        <a class="btn btn-primary btn-sm" href="Astro_Nova.zip" download>Download</a>
       </article>
 
       <article class="dl-row reveal">
@@ -742,12 +743,12 @@
           <div><h3>Astro</h3><p>The beginner / source edition for learning the foundations.</p></div>
         </div>
         <dl class="dl-meta">
-          <div><dt>Updated</dt><dd data-date="JARVIS_STARTER.zip">22 Nov 2026</dd></div>
-          <div><dt>Size</dt><dd data-size="JARVIS_STARTER.zip">30.0 KB</dd></div>
+          <div><dt>Updated</dt><dd data-date="Astro.zip">27 Dec 2026</dd></div>
+          <div><dt>Size</dt><dd data-size="Astro.zip">16.6 KB</dd></div>
           <div><dt>Requires</dt><dd>Python 3.11+ · Ollama (installed separately)</dd></div>
         </dl>
-        <div class="dl-hash"><span>SHA-256</span><code data-sha="JARVIS_STARTER.zip">6a2a71e448d66a3ccc7c152fbcf24f7cf3ed783fd305b40109dabdb0c73dc682</code><button type="button" class="copy-btn" data-copy-sha>Copy</button></div>
-        <a class="btn btn-ghost btn-sm" href="JARVIS_STARTER.zip" download>Download</a>
+        <div class="dl-hash"><span>SHA-256</span><code data-sha="Astro.zip">6f422e4e79424c2025a460e8cc0f22475c4f2524331b0c13faf42a4bc32a23bb</code><button type="button" class="copy-btn" data-copy-sha>Copy</button></div>
+        <a class="btn btn-ghost btn-sm" href="Astro.zip" download>Download</a>
       </article>
 
       <article class="dl-row m-android reveal">
@@ -771,11 +772,11 @@
         <div class="verify-body">
           <p>After downloading, compute the file’s SHA-256 and compare it with the value above. If the two differ, delete the file and download it again from this page.</p>
           <p class="cmd-label">Windows (PowerShell)</p>
-          <pre><code>Get-FileHash .\JARVIS_PC_RELEASE.zip -Algorithm SHA256</code></pre>
+          <pre><code>Get-FileHash .\Astro_Nova.zip -Algorithm SHA256</code></pre>
           <p class="cmd-label">Windows (Command Prompt)</p>
-          <pre><code>certutil -hashfile JARVIS_PC_RELEASE.zip SHA256</code></pre>
+          <pre><code>certutil -hashfile Astro_Nova.zip SHA256</code></pre>
           <p class="cmd-label">macOS / Linux</p>
-          <pre><code>sha256sum JARVIS_PC_RELEASE.zip</code></pre>
+          <pre><code>sha256sum Astro_Nova.zip</code></pre>
         </div>
       </details>
       <div class="safety">
@@ -804,7 +805,7 @@
 </section>
 
 <!-- ================= ASTRO PRIME CHECKOUT ================= -->
-<section class="section" id="jarvis-pro-payment">
+<section class="section" id="astro-prime-payment">
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow"><span class="eyebrow-dot"></span>ASTRON PAY · UPI CHECKOUT</p>
@@ -877,7 +878,7 @@
     <div class="faq-list reveal">
       <details class="faq-item" open>
         <summary>Does ASTRON send my data to the cloud?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>Not by default. ASTRON is built to run against a local model through Ollama, so conversations and commands stay on your machine unless you choose to connect an external service.</p></div>
+        <div class="faq-answer"><p>The AI model runs on your machine through Ollama. Voice recognition is different: it uses Google’s online service, so your spoken audio is sent to Google. Type your commands if you want to avoid that.</p></div>
       </details>
       <details class="faq-item">
         <summary>What operating systems are supported?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -900,6 +901,24 @@
 </section>
 
 <!-- ================= CUSTOM ================= -->
+<section class="section" id="team" aria-labelledby="team-title">
+  <div class="container narrow">
+    <div class="section-head center reveal">
+      <h2 id="team-title">The people behind ASTRON.</h2>
+    </div>
+    <ul class="team-grid">
+      <li class="person person-founder reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>V</span><h3 data-no-i18n>Vedant</h3><p>Founder</p></li>
+      <li class="person person-founder reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>A</span><h3 data-no-i18n>Anuneet</h3><p>Founder</p></li>
+      <li class="person person-member reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>Y</span><h3 data-no-i18n>Yog</h3><p>Team member</p></li>
+      <li class="person person-member reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>R</span><h3 data-no-i18n>Rudransh</h3><p>Team member</p></li>
+    </ul>
+    <div class="social reveal" id="follow">
+      <h3>Follow ASTRON</h3>
+      <div class="social-links"><a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@Astron_ai1" target="_blank" rel="noopener noreferrer" data-no-i18n>YouTube</a><a class="btn btn-ghost btn-sm" href="https://www.instagram.com/team_astron67" target="_blank" rel="noopener noreferrer" data-no-i18n>Instagram</a><a class="btn btn-ghost btn-sm" href="https://x.com/Astron6767" target="_blank" rel="noopener noreferrer" data-no-i18n>X</a><a class="btn btn-ghost btn-sm" href="https://discord.com/users/982892732194369579" target="_blank" rel="noopener noreferrer" data-no-i18n>Discord</a><a class="btn btn-ghost btn-sm" href="https://dev.to/astron" target="_blank" rel="noopener noreferrer" data-no-i18n>DEV Community</a><a class="btn btn-ghost btn-sm" href="https://www.producthunt.com/products/astron-2" target="_blank" rel="noopener noreferrer" data-no-i18n>Product Hunt</a></div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="custom">
   <div class="container custom-grid">
     <div class="reveal">
@@ -930,7 +949,7 @@
       <h2>Ready to activate?</h2>
       <p class="lead">Get the current ASTRON build and start creating your own personal AI system.</p>
       <div class="hero-actions center">
-        <a href="JARVIS_PC_RELEASE.zip" class="btn btn-primary btn-lg hide-android" download>Download ASTRON build</a>
+        <a href="Astro_Nova.zip" class="btn btn-primary btn-lg hide-android" download>Download ASTRON build</a>
         <a href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v1.0.0/astron-android.apk" class="btn btn-primary btn-lg only-android" download="ASTRON-Android.apk">Download Android app</a>
         <a href="#pricing" class="btn btn-ghost btn-lg">Compare editions</a>
       </div>
@@ -947,7 +966,7 @@
       <a class="logo" href="#top"><img class="logo-img" src="astron-logo.webp" width="34" height="34" alt="" decoding="async">ASTRON</a>
       <p>A personal AI system for voice, vision, automation and local intelligence — built to run on your own machine.</p>
     </div>
-    <nav aria-label="Product"><h4>Product</h4><a href="#capabilities">Features</a><a href="#architecture">How it works</a><a href="#command-playground">Command lab</a><a href="#pricing">Pricing</a></nav>
+    <nav aria-label="Product"><h4>Product</h4><a href="#capabilities">Features</a><a href="#architecture">How it works</a><a href="#command-playground">Command lab</a><a href="#pricing">Pricing</a><a href="#team">Team</a><a href="#follow">Follow us</a></nav>
     <nav aria-label="Get started"><h4>Get started</h4><a href="#setup">Setup guide</a><a href="#compatibility">System check</a><a href="#downloads">Downloads</a><a href="#custom">Custom build</a></nav>
     <nav aria-label="Legal and docs"><h4>Docs &amp; legal</h4><a href="docs.html">Documentation</a><a href="docs.html#changelog">Release notes</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="refund.html">Refund policy</a></nav>
   </div>
@@ -1008,7 +1027,8 @@
 <script src="site-config.js" defer></script>
 <script src="payment-config.js" defer></script>
 <script src="i18n.js" defer></script>
-<script src="script.js" defer></script>\n<script src="astron-pay-manual.js" defer></script>
+<script src="script.js" defer></script>
+<script src="astron-pay-manual.js" defer></script>
 <script src="fx.js" defer></script>
 <script src="fx3.js" defer></script>
 <script src="fx4.js" defer></script>

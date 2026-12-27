@@ -780,3 +780,16 @@ body.astron-auth-open{overflow:hidden}
 .astron-pay-foot{display:block;margin-top:10px;color:#8294b1;font-size:10px;line-height:1.5}
 .astron-pay-submit{display:flex!important;align-items:center;justify-content:space-between;gap:15px;width:100%;min-height:54px;padding:0 18px!important}.astron-pay-submit b{font-size:14px}.astron-pay-provider{text-align:center;color:#8193b0;font-size:10px;margin:9px 0 0}
 @media(max-width:760px){.astron-pay-brand{margin-bottom:22px}.astron-pay-total strong{font-size:27px}}
+
+/* ---------- team ---------- */
+.team-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.person{text-align:center;padding:36px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.person-mark{display:grid;place-items:center;width:84px;height:84px;margin:0 auto 18px;border-radius:50%;background:var(--grad);color:var(--bg);font:700 34px var(--display)}
+.person h3{font-size:24px;margin-bottom:6px}
+.person p{color:var(--muted);font-size:15px}
+.person-member{padding:24px 20px}
+.person-member .person-mark{width:60px;height:60px;font-size:24px;background:var(--surface-2);border:1px solid var(--line-2);color:var(--text)}
+@media (max-width:560px){.team-grid{grid-template-columns:1fr}}
+.social{margin-top:44px;text-align:center}
+.social h3{font-size:20px;margin-bottom:18px}
+.social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}

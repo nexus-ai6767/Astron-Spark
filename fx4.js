@@ -58,7 +58,7 @@
     }
     if ('IntersectionObserver' in window) {
       if (hero) new IntersectionObserver(es => { heroGone = !es[0].isIntersecting && es[0].boundingClientRect.bottom < 0; render(); }, { threshold: 0 }).observe(hero);
-      ['pricing', 'downloads', 'astron-android-download', 'jarvis-pro-payment', 'download'].forEach(id => {
+      ['pricing', 'downloads', 'astron-android-download', 'astro-prime-payment', 'download'].forEach(id => {
         const el = document.getElementById(id); if (!el) return;
         new IntersectionObserver(es => { es[0].isIntersecting ? busy.add(id) : busy.delete(id); render(); }, { rootMargin: '-20% 0px -20% 0px' }).observe(el);
       });

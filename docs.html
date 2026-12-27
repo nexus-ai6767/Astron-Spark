@@ -33,19 +33,43 @@
   <button type="button" class="lang-toggle" id="langToggle" aria-label="Switch language to Hindi" title="हिन्दी / English"><span>हिं</span></button>
 </header>
 <main id="main">
-<section class="page-hero"><div class="container"><p class="eyebrow"><span class="eyebrow-dot"></span>Documentation</p><h1>Documentation</h1><p class="meta">Version 1.2 · Updated August 2026</p></div></section>
+<section class="page-hero"><div class="container"><p class="eyebrow"><span class="eyebrow-dot"></span>Documentation</p><h1>Documentation</h1><p class="meta">Version 1.2 · Updated December 2026</p></div></section>
 <div class="container doc-layout">
 <aside class="doc-toc" aria-label="On this page"><h4>On this page</h4><a href="#quick-start">Quick start</a><a href="#requirements">Requirements</a><a href="#included">What’s included</a><a href="#starter">Astro edition</a><a href="#android">Android app</a><a href="#troubleshooting">Troubleshooting</a><a href="#verify">Verify your download</a><a href="#changelog">Release notes</a></aside>
 <article class="prose">
-<h2 id="quick-start">Quick start</h2>
+<h2 id="quick-start">Quick start: Astro Nova</h2>
 <ol>
-<li><strong>Download</strong> <code>JARVIS_PC_RELEASE.zip</code> from the <a href="index.html#downloads">downloads section</a> and extract it to a folder you control.</li>
+<li><strong>Download</strong> <code>Astro_Nova.zip</code> from the <a href="index.html#downloads">downloads section</a> and extract it to a folder you control.</li>
 <li><strong>Install the prerequisites:</strong> Python 3.11 or newer and <a href="https://ollama.com/download" rel="noopener">Ollama</a>. Then pull the local model the release uses:
 <pre><code>ollama pull qwen2.5:1.5b</code></pre></li>
 <li><strong>Install the packages:</strong> double-click <code>install.bat</code>. It installs the Python packages listed in <code>requirements.txt</code>.</li>
-<li><strong>Launch:</strong> double-click <code>start_jarvis.bat</code>, allow microphone and camera access when Windows asks, then say or type a command.</li>
+<li><strong>Launch:</strong> double-click <code>start_astro_nova.bat</code>, allow microphone and camera access when Windows asks, then say or type a command.</li>
 </ol>
 <p>Before you run anything, <a href="#verify">verify the checksum</a> of the file you downloaded.</p>
+
+<h3 id="first-commands">Commands for both editions</h3>
+<p>Type these in the app, or say them. Words in brackets are yours to fill in.</p>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>what time is it</code></td><td>Tells the time</td></tr>
+<tr><td><code>tell me the date</code></td><td>Tells the date</td></tr>
+<tr><td><code>open [name]</code></td><td>Opens YouTube, Google, ChatGPT, Gmail, GitHub, Notepad, Calculator, Paint or File Explorer</td></tr>
+<tr><td><code>search [words]</code></td><td>Searches Google in your browser</td></tr>
+<tr><td><code>note [text]</code></td><td>Saves a note on your computer</td></tr>
+<tr><td><code>remember that [fact]</code></td><td>Adds a fact to memory</td></tr>
+<tr><td><code>what do you remember</code></td><td>Shows saved facts</td></tr>
+<tr><td><code>goodbye</code></td><td>Closes the app</td></tr>
+</table>
+<h3 id="nova-commands">Astro Nova only</h3>
+<p>Say “Astro” before a spoken command, for example “Astro, open YouTube”.</p>
+<table>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td><code>start gestures</code> / <code>stop gestures</code></td><td>Turns webcam mouse control on or off</td></tr>
+<tr><td><code>volume up</code> / <code>volume down</code> / <code>mute</code></td><td>Controls a TV connected through ADB</td></tr>
+<tr><td><code>tv home</code> / <code>tv back</code></td><td>Navigates the connected TV</td></tr>
+</table>
+<p>TV control needs ADB set up, with your TV’s address entered in <code>main.py</code>.</p>
+<p><strong>Internet and privacy:</strong> speech recognition uses Google’s online service, so voice commands need internet and your audio is sent to Google. Typed questions to the local model stay on your computer.</p>
 
 <h2 id="requirements">Requirements</h2>
 <table>
@@ -62,14 +86,20 @@
 <ul>
 <li><code>main.py</code> — the ASTRON application</li>
 <li><code>install.bat</code> — installs the Python packages</li>
-<li><code>start_jarvis.bat</code> — starts ASTRON</li>
+<li><code>start_astro_nova.bat</code> — starts ASTRON</li>
 <li><code>requirements.txt</code> — the package list</li>
 <li><code>README.txt</code> — short offline instructions</li>
 </ul>
 <p>All of these are plain text files. Open them in a text editor and read them before you run anything.</p>
 
-<h2 id="starter">Astro edition</h2>
-<p>The Astro zip is the beginner/source edition for learning the foundations of a personal AI assistant: a voice assistant, local AI through Ollama, notes and memory, and basic PC commands. It needs the same Python and Ollama prerequisites.</p>
+<h2 id="starter">Quick start: Astro</h2>
+<p>Astro is the beginner edition. Its installer sets up Python packages, Ollama and the model for you.</p>
+<ol>
+<li>Extract <code>Astro.zip</code> into a normal folder. Do not run it from inside the zip.</li>
+<li>Connect to the internet and double-click <code>INSTALL_ASTRO.bat</code>. Allow the Windows prompts and wait for the final test.</li>
+<li>Double-click <code>RUN_ASTRO.bat</code> whenever you want to use it.</li>
+</ol>
+<p>If something breaks, run <code>REPAIR_ASTRO.bat</code>. <code>setup.log</code> records what happened. <code>UNINSTALL_ASTRO.bat</code> removes the project’s Python environment and keeps your notes.</p>
 
 <h2 id="android">Android app</h2>
 <p>The Android app runs a small AI model on the phone itself. Download the APK from the <a href="index.html#astron-android-download">Android section</a> and follow Android’s install prompts. The current build is a <strong>debug build for early testers</strong>, so Android may ask you to allow installs from your browser or file manager. Only install it from this site or the official GitHub release.</p>
@@ -86,16 +116,19 @@
 <h3>The microphone or camera does not work</h3>
 <p>Open Windows Settings → Privacy &amp; security and make sure microphone and camera access is allowed for desktop apps. Close other apps that may be using the device.</p>
 <h3>Still stuck?</h3>
-<p>Email <a href="mailto:jyotipatil9476@gmail.com">jyotipatil9476@gmail.com</a> with your Windows version, Python version (<code>python --version</code>) and what you saw on screen.</p>
+<p>Email <a href="mailto:astron6767@gmail.com">astron6767@gmail.com</a> with your Windows version, Python version (<code>python --version</code>) and what you saw on screen.</p>
+
+<h3>Voice commands do nothing</h3>
+<p>Check your internet connection and microphone. In Astro Nova, if the wrong microphone is used, change <code>MIC_DEVICE</code> in <code>main.py</code>.</p>
 
 <h2 id="verify">Verify your download</h2>
 <p>A checksum is a fingerprint of a file. If the fingerprint you compute matches the one published on the <a href="index.html#downloads">downloads section</a>, the file is exactly what was published. If it differs, delete the file and download it again.</p>
 <p><strong>Windows PowerShell</strong></p>
-<pre><code>Get-FileHash .\JARVIS_PC_RELEASE.zip -Algorithm SHA256</code></pre>
+<pre><code>Get-FileHash .\Astro_Nova.zip -Algorithm SHA256</code></pre>
 <p><strong>Windows Command Prompt</strong></p>
-<pre><code>certutil -hashfile JARVIS_PC_RELEASE.zip SHA256</code></pre>
+<pre><code>certutil -hashfile Astro_Nova.zip SHA256</code></pre>
 <p><strong>macOS / Linux</strong></p>
-<pre><code>sha256sum JARVIS_PC_RELEASE.zip</code></pre>
+<pre><code>sha256sum Astro_Nova.zip</code></pre>
 <p>A checksum proves the file was not altered after publishing. It does not prove the software is harmless, so also read the scripts. The Android APK’s checksum is not published yet; compare it on the GitHub release page.</p>
 
 <h2 id="changelog">Release notes</h2>
