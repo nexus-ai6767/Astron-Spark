@@ -795,3 +795,5 @@ body.astron-auth-open{overflow:hidden}
 .social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .team-grid{grid-template-columns:repeat(6,1fr)}.person-founder{grid-column:span 3}.person-member{grid-column:span 2}
 @media (max-width:560px){.person-founder,.person-member{grid-column:1/-1}}
+.team-grid{grid-template-columns:repeat(4,1fr)}.person-founder{grid-column:span 2}.person-member{grid-column:span 1}
+@media (max-width:560px){.person-founder{grid-column:1/-1}.person-member{grid-column:span 2}}
