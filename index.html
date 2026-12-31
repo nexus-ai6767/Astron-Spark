@@ -128,6 +128,8 @@
 }
 </script>
 <link rel="stylesheet" href="christmas.css">
+<link rel="stylesheet" href="premium.css">
+<script src="films.js" defer></script>
 </head>
 
 <body>
@@ -143,7 +145,7 @@
     <a href="#interface">Interface</a>
     <a href="#architecture">How it works</a>
     <a href="#command-playground">Command lab</a>
-    <a href="#setup">Setup</a>
+    <a href="setup.html">Setup</a>
     <a href="#pricing">Pricing</a>
     <a href="#faq">FAQ</a>
     <a href="docs.html">Docs</a>
@@ -158,14 +160,14 @@
   <a href="#interface">Interface</a>
   <a href="#architecture">How it works</a>
   <a href="#command-playground">Command lab</a>
-  <a href="#setup">Setup guide</a>
+  <a href="setup.html">Setup guide</a>
   <a href="#compatibility">System check</a>
   <a href="#pricing">Pricing</a>
   <a href="#downloads">Downloads</a>
   <a href="#faq">FAQ</a>
   <a href="docs.html">Docs &amp; release notes</a>
-  <a href="#team">Team</a>
-  <a href="#custom">Custom build</a>
+  <a href="team.html">Team</a>
+  <a href="custom.html">Custom build</a>
   <button type="button" class="lang-toggle wide" id="langToggleM" aria-label="Switch language to Hindi"><span>हिन्दी में देखें</span></button>
   <button type="button" class="btn btn-ghost" id="astron-account-open-mobile">Sign in / Create account</button>
   <a href="#downloads" class="btn btn-primary">Download ASTRON</a>
@@ -213,6 +215,20 @@
 </section>
 
 <!-- ================= PRODUCT SHOWCASE ================= -->
+<section class="section films" id="films">
+  <div class="container">
+    <div class="section-head center"><h2>Watch ASTRON work.</h2><p class="lead">Screen recordings of ASTRON Pro, trimmed for length.</p></div>
+    <figure class="film">
+      <video data-sound src="demo-globe.mp4" poster="demo-globe.jpg" muted loop playsinline controls preload="none" width="1280" height="658" aria-label="ASTRON Pro globe and distance demo"></video>
+      <figcaption><h3>Explore the world</h3><p>Switch globe layers and ask for the distance between two places.</p></figcaption>
+    </figure>
+    <figure class="film">
+      <video src="demo-toolbox.mp4" poster="demo-toolbox.jpg" muted loop playsinline controls preload="none" width="1280" height="658" aria-label="ASTRON Pro building a website demo"></video>
+      <figcaption><h3>From a sentence to a website</h3><p>Ask the AI Toolbox for a clothing store page, then see the saved result in a browser. Generation is shown at 2× speed.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="section showcase" id="showcase">
   <div class="container showcase-grid">
     <div class="showcase-copy reveal">
@@ -490,23 +506,6 @@
 </section>
 
 <!-- ================= SETUP ================= -->
-<section class="section" id="setup">
-  <div class="container">
-    <div class="section-head reveal">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Get running</p>
-      <h2>From zero to ASTRON.</h2>
-      <p class="lead">Four steps from download to your first spoken command. Need more detail? See the <a class="inline-link" href="docs.html#quick-start">full setup guide</a>.</p>
-    </div>
-
-    <ol class="steps" data-stagger>
-      <li class="card reveal"><span class="step-num">01</span><h3>Download</h3><p>Get the ASTRON PC release and extract it to a folder you control.</p><code>Astro_Nova.zip</code></li>
-      <li class="card reveal"><span class="step-num">02</span><h3>Prerequisites</h3><p>Install Python 3.11+ and Ollama, then pull the local model the release uses.</p><code>ollama pull qwen2.5:1.5b</code></li>
-      <li class="card reveal"><span class="step-num">03</span><h3>Install</h3><p>Double-click the installer to add the required Python packages.</p><code>install.bat</code></li>
-      <li class="card reveal"><span class="step-num">04</span><h3>Launch</h3><p>Start ASTRON, allow microphone and camera permissions, then test a command.</p><code>start_astro_nova.bat</code></li>
-    </ol>
-  </div>
-</section>
-
 <!-- ================= SYSTEM CHECK ================= -->
 <section class="section" id="compatibility">
   <div class="container">
@@ -661,8 +660,9 @@
       </ul>
       <div class="android-cta">
         <span class="rec-badge rec-android">Recommended for your device</span>
-        <a class="btn btn-primary btn-lg" href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v1.0.0/astron-android.apk" download="ASTRON-Android.apk">Download APK <span aria-hidden="true">↗</span></a>
-        <small>v1.0.0 · about 57 MB · Android</small>
+        <a class="btn btn-primary btn-lg" href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v2.0.0/astron-android.apk" download="ASTRON-Android.apk">Download APK <span aria-hidden="true">↗</span></a>
+        <small>v2.0 · about 58 MB · Android 8.0 or newer</small>
+        <small style="overflow-wrap:anywhere">SHA-256: 58063480565b8192413563af8fb43e7e1294d947b4b45a5287a0b57bf7562154</small>
       </div>
       <p class="note">Android may ask you to allow installs from your browser or file manager. Only install on a device you control, and only from this page or the official GitHub release.</p>
     </div>
@@ -699,7 +699,13 @@
       </div>
       <p class="phones-cap" id="phonesCap">Concept preview — real app screenshots coming soon.</p>
     </div>
-  </div>
+        <div class="app-shots">
+        <figure class="app-shot app-shot-setup"><img src="app-setup.webp" width="718" height="1429" loading="lazy" decoding="async" alt="ASTRON Android setup screen with the installed model"><figcaption>A model that runs on your phone</figcaption></figure>
+        <figure class="app-shot app-shot-chat"><img src="app-chat.webp" width="718" height="1429" loading="lazy" decoding="async" alt="ASTRON Android chat showing battery and flashlight commands"><figcaption>Ask, or give a command</figcaption></figure>
+        <figure class="app-shot app-shot-voice"><img src="app-voice.webp" width="718" height="1429" loading="lazy" decoding="async" alt="ASTRON Android voice speed, pitch and voice options"><figcaption>Choose how it sounds</figcaption></figure>
+      </div>
+      <p class="app-shots-note">After a one-time model download of about 586 MB, the AI model runs on your phone. Keep at least 1.5 GB free.</p>
+</div>
 </section>
 
 <!-- ================= VERIFIED DOWNLOADS ================= -->
@@ -762,7 +768,7 @@
           <div><dt>Requires</dt><dd>Android phone · installs from unknown sources allowed</dd></div>
         </dl>
         <div class="dl-hash"><span>SHA-256</span><em>Not published yet — compare the file on the <a class="inline-link" href="https://github.com/nexus-ai6767/jarvis-ai/releases/tag/v1.0.0" target="_blank" rel="noopener">GitHub release page</a>.</em></div>
-        <a class="btn btn-ghost btn-sm" href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v1.0.0/astron-android.apk" download="ASTRON-Android.apk">Download</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v2.0.0/astron-android.apk" download="ASTRON-Android.apk">Download</a>
       </article>
     </div>
 
@@ -901,49 +907,6 @@
 </section>
 
 <!-- ================= CUSTOM ================= -->
-<section class="section" id="team" aria-labelledby="team-title">
-  <div class="container narrow">
-    <div class="section-head center reveal">
-      <h2 id="team-title">The people behind ASTRON.</h2>
-    </div>
-    <ul class="team-grid">
-      <li class="person person-founder reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>V</span><h3 data-no-i18n>Vedant</h3><p>Founder</p></li>
-      <li class="person person-founder reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>A</span><h3 data-no-i18n>Anuneet</h3><p>Founder</p></li>
-      <li class="person person-member reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>Y</span><h3 data-no-i18n>Yog</h3><p>Team member</p></li>
-      <li class="person person-member reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>R</span><h3 data-no-i18n>Rudransh</h3><p>Team member</p></li>
-      <li class="person person-member reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>S</span><h3 data-no-i18n>Sarthak</h3><p>Team member</p></li>
-      <li class="person person-member reveal"><span class="person-mark" aria-hidden="true" data-no-i18n>M</span><h3 data-no-i18n>Madhya</h3><p>Team member</p></li>
-    </ul>
-    <div class="social reveal" id="follow">
-      <h3>Follow ASTRON</h3>
-      <div class="social-links"><a class="btn btn-ghost btn-sm" href="https://www.youtube.com/@Astron_ai1" target="_blank" rel="noopener noreferrer" data-no-i18n>YouTube</a><a class="btn btn-ghost btn-sm" href="https://www.instagram.com/team_astron67" target="_blank" rel="noopener noreferrer" data-no-i18n>Instagram</a><a class="btn btn-ghost btn-sm" href="https://x.com/Astron6767" target="_blank" rel="noopener noreferrer" data-no-i18n>X</a><a class="btn btn-ghost btn-sm" href="https://discord.com/users/982892732194369579" target="_blank" rel="noopener noreferrer" data-no-i18n>Discord</a><a class="btn btn-ghost btn-sm" href="https://dev.to/astron" target="_blank" rel="noopener noreferrer" data-no-i18n>DEV Community</a><a class="btn btn-ghost btn-sm" href="https://www.producthunt.com/products/astron-2" target="_blank" rel="noopener noreferrer" data-no-i18n>Product Hunt</a></div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="custom">
-  <div class="container custom-grid">
-    <div class="reveal">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Custom build</p>
-      <h2>Build your own system.</h2>
-      <p class="lead">Want ASTRON configured for your computer, workflow or project? Describe what you need and send a request.</p>
-      <ul class="check-list compact">
-        <li>Custom voice commands</li><li>Automation &amp; smart workflows</li><li>UI customization</li><li>Integrations and more</li>
-      </ul>
-    </div>
-    <form class="form-card reveal" id="contactForm">
-      <label for="name">Your name</label>
-      <input type="text" id="name" required autocomplete="name" placeholder="Full name">
-      <label for="email">Your email</label>
-      <input type="email" id="email" required autocomplete="email" placeholder="you@example.com">
-      <label for="message">What should your ASTRON do?</label>
-      <textarea id="message" required rows="5" placeholder="Describe your workflow, commands or integrations…"></textarea>
-      <button type="submit" class="btn btn-primary">Send request <span aria-hidden="true">→</span></button>
-      <p class="note">Opens your email app with the request pre-filled.</p>
-    </form>
-  </div>
-</section>
-
 <!-- ================= FINAL CTA ================= -->
 <section class="section cta-section" id="download">
   <div class="container">
@@ -952,7 +915,7 @@
       <p class="lead">Get the current ASTRON build and start creating your own personal AI system.</p>
       <div class="hero-actions center">
         <a href="Astro_Nova.zip" class="btn btn-primary btn-lg hide-android" download>Download ASTRON build</a>
-        <a href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v1.0.0/astron-android.apk" class="btn btn-primary btn-lg only-android" download="ASTRON-Android.apk">Download Android app</a>
+        <a href="https://github.com/nexus-ai6767/jarvis-ai/releases/download/v2.0.0/astron-android.apk" class="btn btn-primary btn-lg only-android" download="ASTRON-Android.apk">Download Android app</a>
         <a href="#pricing" class="btn btn-ghost btn-lg">Compare editions</a>
       </div>
     </div>
@@ -968,8 +931,8 @@
       <a class="logo" href="#top"><img class="logo-img" src="astron-logo.webp" width="34" height="34" alt="" decoding="async">ASTRON</a>
       <p>A personal AI system for voice, vision, automation and local intelligence — built to run on your own machine.</p>
     </div>
-    <nav aria-label="Product"><h4>Product</h4><a href="#capabilities">Features</a><a href="#architecture">How it works</a><a href="#command-playground">Command lab</a><a href="#pricing">Pricing</a><a href="#team">Team</a><a href="#follow">Follow us</a></nav>
-    <nav aria-label="Get started"><h4>Get started</h4><a href="#setup">Setup guide</a><a href="#compatibility">System check</a><a href="#downloads">Downloads</a><a href="#custom">Custom build</a></nav>
+    <nav aria-label="Product"><h4>Product</h4><a href="#capabilities">Features</a><a href="#architecture">How it works</a><a href="#command-playground">Command lab</a><a href="#pricing">Pricing</a><a href="team.html">Team</a><a href="team.html#follow">Follow us</a></nav>
+    <nav aria-label="Get started"><h4>Get started</h4><a href="setup.html">Setup guide</a><a href="#compatibility">System check</a><a href="#downloads">Downloads</a><a href="custom.html">Custom build</a></nav>
     <nav aria-label="Legal and docs"><h4>Docs &amp; legal</h4><a href="docs.html">Documentation</a><a href="docs.html#changelog">Release notes</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="refund.html">Refund policy</a></nav>
   </div>
   <div class="container footer-bottom"><span>© <span id="year">2026</span> ASTRON · Personal AI system</span><span class="footer-status"><i class="dot-static" aria-hidden="true"></i>Local-first · Windows &amp; Android</span></div>

@@ -29,4 +29,13 @@
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://nexus-ai6767.github.io/Astron-Spark/setup.html</loc>
+  </url>
+  <url>
+    <loc>https://nexus-ai6767.github.io/Astron-Spark/team.html</loc>
+  </url>
+  <url>
+    <loc>https://nexus-ai6767.github.io/Astron-Spark/custom.html</loc>
+  </url>
 </urlset>

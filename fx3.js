@@ -71,7 +71,7 @@
   if (foot) { const m = document.createElement('div'); m.className = 'fx3-mark'; m.setAttribute('aria-hidden', 'true'); m.textContent = 'ASTRON'; foot.append(m); }
 
   /* ---------- command palette (Ctrl/Cmd+K or "/") ---------- */
-  const go = id => () => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); };
+  const go = id => () => { const t = document.getElementById(id); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); else location.href = id === 'setup' ? 'setup.html' : 'index.html#' + id; };
   const cmds = [
     ...SECTIONS.map(([id, name]) => ({ t: 'Go to ' + name, k: 'Navigate', run: go(id) })),
     { t: 'Docs & release notes', k: 'Page', run: () => { location.href = 'docs.html'; } },

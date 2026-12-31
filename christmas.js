@@ -1,7 +1,7 @@
-/* ASTRON holiday layer: shows from 1 December to 10 January. Add ?xmas=1 to the address to preview any time. */
+/* ASTRON holiday layer: shows from 1 December to 1 January. Add ?xmas=1 to the address to preview any time. */
 (function () {
   var d = new Date();
-  var inSeason = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 10);
+  var inSeason = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() === 1);
   if (!inSeason && !/[?&]xmas=1/.test(location.search)) return;
   document.documentElement.classList.add('xmas');
 
