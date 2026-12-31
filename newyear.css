@@ -1,0 +1,26 @@
+/* ASTRON New Year celebration layer */
+.newyear-banner{position:relative;z-index:120;display:flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:9px 18px;text-align:center;color:#fff;background:linear-gradient(100deg,#101b3d,#263b72 48%,#6b3b75);border-bottom:1px solid rgba(255,211,112,.45);font-size:14px;font-weight:650;letter-spacing:.2px;overflow:hidden}
+.newyear-banner::before,.newyear-banner::after{content:'✦';color:#ffd36b;font-size:18px;text-shadow:0 0 12px #ffd36b;animation:ny-sparkle 2s ease-in-out infinite}
+.newyear-banner::after{animation-delay:1s}
+.newyear-banner strong{color:#ffe09a}
+.newyear-banner .ny-year{padding:2px 9px;border:1px solid rgba(255,224,154,.5);border-radius:999px;background:rgba(255,224,154,.12)}
+.newyear .logo{position:relative;isolation:isolate}
+.newyear .logo::after{content:' ';position:absolute;z-index:2;left:12px;top:-9px;width:27px;height:22px;pointer-events:none;transform:rotate(-17deg);background-repeat:no-repeat;background-size:contain;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 28'%3E%3Cpath d='M3 20C5 8 14 2 23 4c6 2 8 8 9 15l-7-4 1 8z' fill='%23e94350'/%3E%3Cpath d='M3 20q13-7 29-1l-1 7H4z' fill='%23fff'/%3E%3Ccircle cx='31' cy='18' r='4' fill='%23fff'/%3E%3C/svg%3E")}
+#newyear-sparkles{position:fixed;inset:0;width:100%;height:100%;z-index:79;pointer-events:none}
+.newyear-greet{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,211,107,.42);background:rgba(255,190,70,.1);color:#ffe5ad;font-size:14px;font-weight:600}
+.newyear-foot{display:flex;width:fit-content;margin:24px auto}
+@keyframes ny-sparkle{50%{opacity:.35;transform:scale(.75) rotate(35deg)}}
+@media(prefers-reduced-motion:reduce){.newyear-banner::before,.newyear-banner::after{animation:none}#newyear-sparkles{display:none}}
+@media print{.newyear-banner,#newyear-sparkles,.newyear-greet{display:none}}
+
+/* Panoramic illustrated ASTRON New Year header banner */
+.newyear-banner{display:block;position:relative;width:100%;height:clamp(105px,15vw,190px);min-height:0;padding:0;overflow:hidden;background:#090d2b;border:0;border-bottom:1px solid rgba(255,211,107,.55);box-shadow:0 8px 28px rgba(0,0,0,.24)}
+.newyear-banner::before,.newyear-banner::after{display:none}
+.newyear-banner-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center center}
+@media(max-width:600px){.newyear-banner{height:104px}.newyear-banner-image{object-position:center center}}
+@media(prefers-reduced-motion:reduce){.newyear-banner-image{animation:none}}
+/* True motion fireworks canvas: rocket ascent, glowing trails and expanding bursts. */
+#newyear-fireworks{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;overflow:hidden}
+.newyear-sound-toggle{position:absolute;z-index:6;right:12px;bottom:10px;border:1px solid rgba(255,220,140,.75);border-radius:999px;padding:6px 11px;background:rgba(8,12,35,.78);color:#fff4cf;font:600 12px/1.2 inherit;cursor:pointer;backdrop-filter:blur(6px);box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.newyear-sound-toggle:hover{background:rgba(42,35,75,.92)}
+.newyear-sound-toggle:focus-visible{outline:2px solid #ffe08a;outline-offset:3px}
