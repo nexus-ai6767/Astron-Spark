@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="newyear.css">
 <link rel="stylesheet" href="premium.css">
 <link rel="stylesheet" href="refine.css">
+<link rel="stylesheet" href="assistant-plus.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -77,5 +78,34 @@
 <script src="fx.js" defer></script>
 <script src="fx3.js" defer></script>
 <script src="newyear.js" defer></script>
+<div class="astron-auth-overlay" id="astron-auth-overlay" hidden>
+  <section class="astron-auth-card" role="dialog" aria-modal="true" aria-labelledby="astron-auth-title">
+    <button type="button" class="astron-auth-close" id="astron-auth-close" aria-label="Close">×</button>
+    <div class="astron-auth-brand"><img src="astron-logo.webp" alt="" width="38" height="38"><span>ASTRON ID</span></div>
+    <p class="eyebrow">ONE ACCOUNT · YOUR ASTRON</p>
+    <h2 id="astron-auth-title">Welcome back.</h2>
+    <p class="astron-auth-sub" id="astron-auth-sub">Sign in to your ASTRON account.</p>
+    <div class="astron-auth-user" id="astron-auth-user" hidden></div>
+    <form id="astron-auth-form">
+      <label for="astron-auth-name" id="astron-auth-name-label" hidden>Full name</label>
+      <input id="astron-auth-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="80" hidden>
+      <label for="astron-auth-email">Email address</label>
+      <input id="astron-auth-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label for="astron-auth-password" id="astron-auth-password-label">Password</label>
+      <input id="astron-auth-password" name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required>
+      <button class="btn btn-primary astron-auth-submit" type="submit" id="astron-auth-submit">Sign in</button>
+    </form>
+    <button type="button" class="astron-auth-google" id="astron-auth-google">Continue with Google</button>
+    <button type="button" class="astron-auth-link" id="astron-auth-forgot">Forgot password?</button>
+    <p class="astron-auth-switch" id="astron-auth-switch">New to ASTRON? <button type="button" id="astron-auth-mode">Create an account</button></p>
+    <button type="button" class="astron-auth-submit btn btn-ghost" id="astron-auth-signout" hidden>Sign out</button>
+    <p class="astron-auth-message" id="astron-auth-message" role="status" aria-live="polite"></p>
+    <p class="astron-auth-legal">By continuing, you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+  </section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="auth-config.js?v=3" defer></script>
+<script src="auth.js?v=3" defer></script>
+<script src="download-gate.js?v=3" defer></script>
 </body>
 </html>

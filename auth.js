@@ -9,6 +9,7 @@
   function say(text,error){message.textContent=text||'';message.classList.toggle('is-error',!!error);}
   function open(){overlay.hidden=false;document.body.classList.add('astron-auth-open');say('');}
   function close(){overlay.hidden=true;document.body.classList.remove('astron-auth-open');}
+  window.ASTRON_AUTH={open,getClient:()=>client};
   function setMode(next){
     mode=next;const signup=mode==='signup',reset=mode==='reset';
     $('astron-auth-title').textContent=signup?'Create your ASTRON ID':reset?'Reset your password':'Welcome back.';
@@ -27,9 +28,11 @@
   }
   function showUser(u){
     user=u;
+    window.ASTRON_AUTH_STATE={user:u||null,client};
+    window.dispatchEvent(new CustomEvent('astron:auth-changed',{detail:window.ASTRON_AUTH_STATE}));
     const signed=!!u;
-    $('astron-account-open').textContent=signed?'My account':'Sign in';
-    $('astron-account-open-mobile').textContent=signed?'My account':'Sign in / Create account';
+    ;($('astron-account-open')||{}).textContent=signed?'My account':'Sign in';
+    ;($('astron-account-open-mobile')||{}).textContent=signed?'My account':'Sign in / Create account';
     $('astron-auth-form').hidden=signed;$('astron-auth-google').hidden=signed;
     $('astron-auth-forgot').hidden=true;$('astron-auth-switch').hidden=true;
     $('astron-auth-signout').hidden=!signed;$('astron-auth-user').hidden=!signed;
@@ -44,8 +47,8 @@
     const {data}=await client.auth.getSession();showUser(data.session&&data.session.user);
     client.auth.onAuthStateChange((_event,session)=>showUser(session&&session.user));
   }
-  $('astron-account-open').addEventListener('click',open);
-  $('astron-account-open-mobile').addEventListener('click',()=>{open();const m=$('mobile-nav');if(m)m.hidden=true;});
+  $('astron-account-open')?.addEventListener('click',open);
+  $('astron-account-open-mobile')?.addEventListener('click',()=>{open();const m=$('mobile-nav');if(m)m.hidden=true;});
   $('astron-auth-close').addEventListener('click',close);
   overlay.addEventListener('click',e=>{if(e.target===overlay)close();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!overlay.hidden)close();});

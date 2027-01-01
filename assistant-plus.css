@@ -69,3 +69,4 @@ html body #astron-assistant-panel .as-assistant-mark{border-radius:50%;backgroun
 @media (prefers-reduced-motion:reduce){html body #astron-assistant-panel .as-assistant-mark,.nx-wave i{animation:none}}
 
 html body #astron-auth-overlay{z-index:200}
+html:not(.signed-in) .astron-upi-qr{filter:blur(12px);cursor:pointer}
