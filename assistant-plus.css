@@ -1,0 +1,69 @@
+html #astron-assistant-panel{width:min(400px,calc(100vw - 28px));height:min(620px,calc(100dvh - 120px));border-radius:22px;border:1px solid rgba(120,180,255,.28);background:#081123;box-shadow:0 30px 80px -24px #000,0 0 0 1px rgba(0,0,0,.4)}
+html #astron-assistant-panel.wide{width:min(620px,calc(100vw - 28px));height:calc(100dvh - 120px)}
+html #astron-assistant-panel[hidden]{display:none}
+html .as-assistant-head{flex-wrap:wrap;gap:8px 10px;padding:14px;background:linear-gradient(135deg,#12336f,#0a1a38 70%)}
+html .as-assistant-head>div:nth-child(2){flex:1;min-width:130px}
+html .as-assistant-mark{background:linear-gradient(135deg,#2f7bff,#4fd1ff);color:#041024;border:0}
+html .as-assistant-title{font-size:15px}
+html .as-assistant-status{font-family:inherit;color:#9fe8c4}
+html .as-assistant-head button{font:500 12px inherit;min-height:32px;padding:0 9px;border-radius:8px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--muted);cursor:pointer;margin:0}
+html .as-assistant-head button:hover{color:var(--text);border-color:var(--cyan)}
+html #astron-assistant-messages{flex:1;min-height:0;overflow-y:auto;padding:16px;overscroll-behavior:contain}
+html .as-assistant-msg{max-width:86%;padding:11px 14px;border-radius:16px;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+html .as-assistant-msg.bot{background:#101f3d;border:1px solid rgba(120,180,255,.16);border-bottom-left-radius:5px}
+html .as-assistant-msg.user{background:linear-gradient(135deg,#2563eb,#1d4fd0);color:#fff;border-bottom-right-radius:5px;margin-left:auto}
+html .as-assistant-msg.typing{animation:asWait 1s ease-in-out infinite alternate}
+@keyframes asWait{to{opacity:.45}}
+.as-actions{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.as-actions a{padding:8px 13px;border-radius:10px;border:1px solid rgba(79,209,255,.45);color:#bfe9ff;font-size:13px;font-weight:600}
+.as-actions a:hover{background:rgba(79,209,255,.14)}
+html .as-assistant-suggestions{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 10px}
+html .as-assistant-suggestions button{min-height:34px;padding:0 12px;border-radius:999px}
+html .as-assistant-form input{font-size:16px;min-width:0}
+html :is(#astron-assistant-panel button,.as-actions a,#astron-assistant-panel input):focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+@media (max-width:600px){
+  html body #astron-assistant-panel,html body #astron-assistant-panel.wide{position:fixed;inset:auto 8px calc(env(safe-area-inset-bottom,0px) + 8px) 8px;width:auto;height:calc(100dvh - 90px);z-index:200}
+  html .as-assistant-head .as-tool:last-of-type{display:none}
+}
+@media (prefers-reduced-motion:reduce){html .as-assistant-msg.typing{animation:none}}
+
+/* Keep the chat and menu clear of the seasonal banner. */
+html body #astron-site-assistant{z-index:130}
+html body .nav{top:max(calc(env(safe-area-inset-top,0px) + 14px),var(--banner-bottom,0px) + 10px)}
+html body .mobile-nav{z-index:125}
+html body .nav.menu-open{z-index:126}
+html body.mobile-menu-open .nav{top:calc(env(safe-area-inset-top,0px) + 14px)}
+
+/* Nexora glass theme */
+html body #astron-assistant-panel{background:linear-gradient(155deg,rgba(150,190,255,.16),rgba(12,24,50,.42) 38%,rgba(8,16,36,.52));-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 30px 70px -28px rgba(0,0,0,.75)}
+html body #astron-assistant-panel :is(.as-assistant-head,.as-assistant-form,#astron-assistant-messages,.as-assistant-suggestions,.as-assistant-note){background:transparent}
+html body #astron-assistant-panel .as-assistant-head{border-bottom:1px solid rgba(255,255,255,.14)}
+html body #astron-assistant-panel .as-assistant-form{border-top:1px solid rgba(255,255,255,.14)}
+html body #astron-assistant-panel .as-assistant-msg.bot{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.18);color:#f4f8ff}
+html body #astron-assistant-panel .as-assistant-msg.user{background:rgba(47,123,255,.55);border:1px solid rgba(170,205,255,.4)}
+html body #astron-assistant-panel :is(input,.as-assistant-suggestions button,.as-assistant-mic,.as-assistant-head button,.as-actions a){background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#eef5ff}
+html body #astron-assistant-panel input::placeholder{color:#c3d2ee}
+html body #astron-assistant-panel .as-assistant-note{color:#b9c9e6}
+html body #astron-assistant-launch{background:rgba(20,45,95,.45);-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);border:1px solid rgba(255,255,255,.35)}
+/* Solid fallback where blur is unavailable or less transparency is preferred. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){html body #astron-assistant-panel{background:#0b1730}}
+@media (prefers-reduced-transparency:reduce){html body #astron-assistant-panel{background:#0b1730;-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Nexora orb, waveform, reveal and spotlight */
+html body #astron-assistant-panel .as-assistant-mark{border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#6fdcff 28%,#2f6bff 62%,#3b1c8f);box-shadow:0 0 18px #3f8cff;animation:nxIdle 3.5s ease-in-out infinite}
+#astron-assistant-panel[data-state=listening] .as-assistant-mark{animation-duration:.8s;filter:hue-rotate(-55deg)}
+#astron-assistant-panel[data-state=thinking] .as-assistant-mark{animation:nxSpin 1s linear infinite}
+#astron-assistant-panel[data-state=speaking] .as-assistant-mark{animation-duration:.45s;filter:hue-rotate(40deg)}
+@keyframes nxIdle{50%{transform:scale(1.12);box-shadow:0 0 30px #6fdcff}}
+@keyframes nxSpin{to{transform:rotate(360deg)}}
+.nx-w{opacity:0;animation:nxIn .25s forwards}@keyframes nxIn{to{opacity:1}}
+.nx-bar{display:flex;gap:8px;padding:0 14px 8px}
+.nx-bar button,html body #astron-assistant-panel .as-actions button{padding:8px 12px;border-radius:10px;border:1px solid rgba(111,220,255,.5);background:rgba(111,220,255,.12);color:#e6f7ff;font:600 13px inherit;cursor:pointer}
+.nx-wave{display:flex;align-items:center;justify-content:center;gap:3px;height:38px;flex:none}
+.nx-wave[hidden]{display:none}
+.nx-wave i{width:4px;height:6px;border-radius:3px;background:#6fdcff;animation:nxBar .7s ease-in-out infinite alternate}
+.nx-wave i:nth-child(3n){animation-delay:.2s}.nx-wave i:nth-child(3n+1){animation-delay:.4s}
+.nx-wave.live i{animation:none}
+@keyframes nxBar{to{height:28px}}
+.nx-spot{outline:2px solid #6fdcff;outline-offset:-6px;border-radius:18px}
+@media (prefers-reduced-motion:reduce){html body #astron-assistant-panel .as-assistant-mark,.nx-wave i{animation:none}}

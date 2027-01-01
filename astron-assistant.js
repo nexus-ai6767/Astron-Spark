@@ -7,8 +7,14 @@
   const API=(window.ASTRON_ASSISTANT_API||window.ASTRON_PAYMENT_API||'/api').replace(/\/$/,'');
   const speech=window.speechSynthesis||null;
   let voiceEnabled=false, hasWelcomed=false, recognition=null, listening=false;
-  const welcomeText='Hello! I am the ASTRON website guide. Ask me about ASTRON, its features, getting started, or the information published on this website.';
+  const welcomeText='Hi, I am Nexora, the ASTRON website guide. Ask me about ASTRON, its features, getting started, or the information published on this website.';
   const knowledge=[
+    {keys:['your name','who are you','nexora'],answer:'I am Nexora, the guide for the ASTRON website.'},
+    {keys:['android','apk','phone','mobile app'],answer:'ASTRON has an Android app, which is separate from the Windows edition, so features differ. The Android section of this page has the details and download.'},
+    {keys:['setup','set up','configure'],answer:'The setup guide walks through getting ASTRON running. Check your system before you install.'},
+    {keys:['which edition','which one','edition','nova','prime','compare'],answer:'The pricing section has cards, a comparison table and a short helper for choosing an edition.'},
+    {keys:['refund','money back','cancel'],answer:'Refund terms are on the refund policy page. Please read them before paying.'},
+    {keys:['custom build','custom version'],answer:'You can ask about a custom build on the custom build page.'},
     {keys:['founder','who made astron','who created astron','your team','team member'],answer:'ASTRON was founded by Vedant and Anuneet. Yog, Rudransh, Sarthak and Madhya are members of the team.'},
     {keys:['what is astron','about astron','tell me about astron','what does astron do'],answer:'ASTRON is presented on this website as a cinematic personal AI system focused on voice, vision, automation, memory and local intelligence. The site describes it as designed to run on your own machine.'},
     {keys:['feature','capabilities','what can it do','voice','vision','memory','automation'],answer:'The website highlights voice assistance, vision tools, automation, memory and local AI. Exact capabilities depend on the specific ASTRON build and its configured components. Explore the feature sections on this page for the published details.'},

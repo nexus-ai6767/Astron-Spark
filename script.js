@@ -39,7 +39,7 @@
   if (toggle) toggle.addEventListener('click', () => setMenu(panel.hidden));
   if (panel) panel.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
-  addEventListener('resize', () => { if (innerWidth > 900) setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 1080) setMenu(false); });
 
   /* ---------- scroll reveal (with stagger) ---------- */
   $$('[data-stagger]').forEach(g => $$('.reveal', g).forEach((el, i) => el.style.setProperty('--d', (i * 0.08) + 's')));

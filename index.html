@@ -6,19 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add('js');(function(){var u=navigator.userAgent||'',o='other';if(/Android/i.test(u))o='android';else if(/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))o='ios';else if(/Windows/i.test(u))o='windows';else if(/Mac OS X|Macintosh/.test(u))o='mac';else if(/Linux|X11|CrOS/.test(u))o='linux';document.documentElement.setAttribute('data-os',o)})()</script>
 
-<title>ASTRON | Personal AI Assistant for Windows &amp; Android</title>
+<title>ASTRON Spark | Personal AI Assistant for Windows &amp; Android</title>
 <meta name="description" content="Meet ASTRON, a personal AI assistant for Windows and Android with voice interaction, local AI, vision tools and automation. Explore features and downloads.">
 <meta name="theme-color" content="#040913">
 
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ASTRON">
+<meta property="og:site_name" content="ASTRON Spark">
 <meta property="og:locale" content="en_IN">
 <meta property="og:url" content="https://nexus-ai6767.github.io/Astron-Spark/">
-<meta property="og:title" content="ASTRON — Personal AI, running on your machine">
+<meta property="og:title" content="ASTRON Spark — Personal AI, running on your machine">
 <meta property="og:description" content="Voice, vision, memory and automation with local intelligence. Private by design.">
 <meta property="og:image" content="https://nexus-ai6767.github.io/Astron-Spark/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ASTRON | Personal AI Assistant for Windows &amp; Android">
+<meta name="twitter:title" content="ASTRON Spark | Personal AI Assistant for Windows &amp; Android">
 <meta name="twitter:description" content="Explore ASTRON for Windows and Android: voice interaction, local AI, vision tools and automation.">
 <meta name="twitter:image" content="https://nexus-ai6767.github.io/Astron-Spark/og-image.jpg">
 
@@ -130,6 +130,8 @@
 <link rel="stylesheet" href="newyear.css">
 <link rel="stylesheet" href="premium.css">
 <script src="films.js" defer></script>
+<link rel="stylesheet" href="refine.css">
+<link rel="stylesheet" href="assistant-plus.css">
 </head>
 
 <body>
@@ -139,14 +141,12 @@
 
 <!-- ================= NAV ================= -->
 <header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="ASTRON home"><img class="logo-img" src="astron-logo.webp" width="34" height="34" alt="" decoding="async">ASTRON</a>
+  <a class="logo" href="#top" aria-label="ASTRON Spark home"><img class="logo-img" src="astron-logo.webp" width="34" height="34" alt="" decoding="async"><span class="brand-name">ASTRON <b>Spark</b></span></a>
   <nav class="navlinks" aria-label="Primary">
     <a href="#capabilities">Features</a>
-    <a href="#interface">Interface</a>
     <a href="#architecture">How it works</a>
-    <a href="#command-playground">Command lab</a>
-    <a href="setup.html">Setup</a>
     <a href="#pricing">Pricing</a>
+    <a href="setup.html">Setup</a>
     <a href="#faq">FAQ</a>
     <a href="docs.html">Docs</a>
   </nav>
@@ -191,9 +191,8 @@
 
   <div class="container hero-inner">
     <div class="hero-copy">
-      <p class="eyebrow"><span class="eyebrow-dot"></span>Voice-first AI · Local intelligence</p>
-      <h1>ASTRON <span class="grad">Spark</span><br>your voice-first AI assistant.</h1>
-      <p class="lead">A cinematic personal AI system for voice, vision, automation and memory — running directly on your own machine, under your control.</p>
+      <h1><span class="grad">ASTRON Spark</span> <span class="hero-sub">Your voice-first AI assistant, on your own machine.</span></h1>
+      <p class="lead">Speak to it, show it things and let it handle tasks. Voice, vision, automation and memory stay under your control.</p>
       <div class="hero-actions">
         <a href="#pricing" class="btn btn-primary btn-lg">Get ASTRON <span aria-hidden="true">→</span></a>
         <a href="#command-playground" class="btn btn-ghost btn-lg"><span class="play" aria-hidden="true">▶</span> Try the command lab</a>
@@ -206,10 +205,10 @@
 
   <div class="container">
     <dl class="stat-strip" data-stagger>
-      <div class="reveal"><dt>Local AI</dt><dd>Ready</dd></div>
-      <div class="reveal"><dt>Voice control</dt><dd>Available</dd></div>
-      <div class="reveal"><dt>Vision tools</dt><dd>Module-based</dd></div>
-      <div class="reveal"><dt>Performance</dt><dd>Model-dependent</dd></div>
+      <div class="reveal"><dt>Local AI</dt><dd>Runs with Ollama</dd></div>
+      <div class="reveal"><dt>Voice control</dt><dd>Speak your commands</dd></div>
+      <div class="reveal"><dt>Vision tools</dt><dd>Added as modules</dd></div>
+      <div class="reveal"><dt>Memory</dt><dd>Keeps your context</dd></div>
     </dl>
   </div>
 </section>
@@ -928,7 +927,7 @@
 <footer class="footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <a class="logo" href="#top"><img class="logo-img" src="astron-logo.webp" width="34" height="34" alt="" decoding="async">ASTRON</a>
+      <a class="logo" href="#top"><img class="logo-img" src="astron-logo.webp" width="34" height="34" alt="" decoding="async"><span class="brand-name">ASTRON <b>Spark</b></span></a>
       <p>A personal AI system for voice, vision, automation and local intelligence — built to run on your own machine.</p>
     </div>
     <nav aria-label="Product"><h4>Product</h4><a href="#capabilities">Features</a><a href="#architecture">How it works</a><a href="#command-playground">Command lab</a><a href="#pricing">Pricing</a><a href="team.html">Team</a><a href="team.html#follow">Follow us</a></nav>
@@ -974,14 +973,14 @@
 
 <!-- ================= WEBSITE ASSISTANT ================= -->
 <div id="astron-site-assistant">
-  <section id="astron-assistant-panel" role="dialog" aria-label="ASTRON website assistant" aria-modal="false" hidden>
-    <header class="as-assistant-head"><div class="as-assistant-mark" aria-hidden="true">A</div><div><div class="as-assistant-title">ASTRON Assistant</div><div class="as-assistant-status">Website guide · online</div></div><button type="button" id="astron-assistant-voice" class="as-assistant-voice" aria-pressed="false" title="Turn spoken answers on or off">Voice off</button><button type="button" id="astron-assistant-close" class="as-assistant-close" aria-label="Close assistant">×</button></header>
-    <div id="astron-assistant-messages" aria-live="polite"><div class="as-assistant-msg bot">Hello! I’m the ASTRON website guide. Ask me about ASTRON, its features, getting started, or anything published on this site.</div></div>
+  <section id="astron-assistant-panel" role="dialog" aria-label="Nexora, ASTRON website guide" aria-modal="false" hidden>
+    <header class="as-assistant-head"><div class="as-assistant-mark" aria-hidden="true">N</div><div><div class="as-assistant-title">Nexora</div><div class="as-assistant-status">Website guide · online</div></div><button type="button" id="astron-assistant-voice" class="as-assistant-voice" aria-pressed="false" title="Turn spoken answers on or off">Voice off</button><button type="button" id="astron-assistant-close" class="as-assistant-close" aria-label="Close assistant">×</button></header>
+    <div id="astron-assistant-messages" aria-live="polite"><div class="as-assistant-msg bot">Hi, I’m Nexora, the ASTRON website guide. Ask me about ASTRON, its features, getting started, or anything published on this site.</div></div>
     <div class="as-assistant-suggestions" id="astron-assistant-suggestions"><button type="button">What is ASTRON?</button><button type="button">What features does it have?</button><button type="button">How do I get started?</button></div>
-    <form class="as-assistant-form" id="astron-assistant-form"><input id="astron-assistant-input" maxlength="500" autocomplete="off" placeholder="Ask ASTRON a question…" aria-label="Your question" required><button type="button" id="astron-assistant-mic" class="as-assistant-mic" aria-label="Ask by voice" title="Ask by voice">🎙</button><button type="submit" id="astron-assistant-send">Send</button></form>
+    <form class="as-assistant-form" id="astron-assistant-form"><input id="astron-assistant-input" maxlength="500" autocomplete="off" placeholder="Ask Nexora a question…" aria-label="Your question" required><button type="button" id="astron-assistant-mic" class="as-assistant-mic" aria-label="Ask by voice" title="Ask by voice">🎙</button><button type="submit" id="astron-assistant-send">Send</button></form>
     <div class="as-assistant-note" id="astron-assistant-note">Answers use published website information. Live AI requires server-side AI configuration.</div>
   </section>
-  <button type="button" id="astron-assistant-launch" aria-label="Open ASTRON website assistant" aria-expanded="false" aria-controls="astron-assistant-panel"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle class="as-orb" cx="20" cy="20" r="14" stroke="#8ee9ff" stroke-width="1.5"/><path d="M20 8 23.5 16.5 32 20 23.5 23.5 20 32 16.5 23.5 8 20 16.5 16.5 20 8Z" fill="#c8f6ff"/><circle cx="20" cy="20" r="3" fill="#2f7bff"/></svg></button>
+  <button type="button" id="astron-assistant-launch" aria-label="Open Nexora, the ASTRON website guide" aria-expanded="false" aria-controls="astron-assistant-panel"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><circle class="as-orb" cx="20" cy="20" r="14" stroke="#8ee9ff" stroke-width="1.5"/><path d="M20 8 23.5 16.5 32 20 23.5 23.5 20 32 16.5 23.5 8 20 16.5 16.5 20 8Z" fill="#c8f6ff"/><circle cx="20" cy="20" r="3" fill="#2f7bff"/></svg></button>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
@@ -1000,5 +999,7 @@
 <script src="fx2.js" defer></script>
 <script src="astron-assistant.js" defer></script>
 <script src="newyear.js" defer></script>
+<script src="assistant-plus.js" defer></script>
+<script src="nexora.js" defer></script>
 </body>
 </html>
