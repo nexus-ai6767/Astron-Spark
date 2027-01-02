@@ -17,7 +17,7 @@
     const root = $('#picker'); if (!root) return;
     const btns = $$('[data-pick]', root), cards = $$('[data-result]', root);
     const cols = $$('.cmp-table [data-col]');
-    const cardFor = { core: 0, starter: 1, pro: 2 };
+    const cardFor = { starter: 0, core: 1, pro: 2 };
     const priceCards = $$('.pricing-grid .price-card');
     function pick(k) {
       btns.forEach(b => b.setAttribute('aria-checked', String(b.dataset.pick === k)));

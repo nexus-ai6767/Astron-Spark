@@ -108,10 +108,10 @@
         },
         {
           "@type": "Question",
-          "name": "What’s the difference between Astro Nova, Astro and Astro Prime?",
+          "name": "What’s the difference between Astro, Astro Nova and Astro Prime?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Astro Nova is the free, self-configured community version and Astro is a gentler beginner edition. Astro Prime is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form."
+            "text": "Astro is the free beginner edition. Astro Nova is the more advanced free edition, adding webcam gesture control and TV control, and you configure it yourself. Astro Prime is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form."
           }
         },
         {
@@ -546,16 +546,6 @@
     </div>
 
     <div class="pricing-grid" data-stagger>
-      <article class="price-card reveal">
-        <p class="tier">Astro Nova</p>
-        <p class="price">₹0</p>
-        <p class="price-note">Community version for experimenting with your own AI assistant.</p>
-        <ul class="ticks">
-          <li>Local AI integration</li><li>Voice commands</li><li>Basic memory</li><li>Desktop interface</li><li>Community support</li>
-        </ul>
-        <a href="Astro_Nova.zip" class="btn btn-ghost" download>Start free</a>
-      </article>
-
       <article class="price-card featured reveal" id="starter">
         <span class="ribbon">Beginner friendly</span>
         <p class="tier">Astro</p>
@@ -565,6 +555,16 @@
           <li>Voice assistant</li><li>Local AI / Ollama</li><li>Notes + memory</li><li>Basic PC commands</li><li>Futuristic desktop HUD</li>
         </ul>
         <a href="Astro.zip" class="btn btn-primary" download>Download Astro</a>
+      </article>
+
+      <article class="price-card reveal">
+        <p class="tier">Astro Nova</p>
+        <p class="price">₹0</p>
+        <p class="price-note">The more advanced free edition: everything in Astro’s commands, plus webcam gesture control and TV control.</p>
+        <ul class="ticks">
+          <li>Local AI integration</li><li>Voice commands</li><li>Basic memory</li><li>PC commands</li><li>Webcam gesture control</li><li>TV control through ADB</li><li>Desktop interface</li><li>Community support</li>
+        </ul>
+        <a href="Astro_Nova.zip" class="btn btn-ghost" download>Start free</a>
       </article>
 
       <article class="price-card pro reveal">
@@ -599,7 +599,7 @@
         </div>
         <div class="pick-card" data-result="core" hidden>
           <p class="tier">Astro Nova · ₹0</p>
-          <p>The community version for experimenting with your own AI assistant on a 64-bit Windows PC with Python 3.11+ and Ollama.</p>
+          <p>The more advanced free edition: everything in Astro’s commands, plus webcam gesture control and TV control. Needs a 64-bit Windows PC with Python 3.11+ and Ollama.</p>
           <a class="btn btn-primary" href="Astro_Nova.zip" download>Start free</a>
         </div>
         <div class="pick-card" data-result="pro" hidden>
@@ -619,21 +619,23 @@
       <p class="cmp-swipe">Swipe sideways to compare →</p>
       <div class="cmp-scroll" tabindex="0" role="region" aria-label="Edition comparison table, scrolls sideways on small screens">
         <table class="cmp-table">
-          <caption class="sr-only">Astro Nova, Astro and Astro Prime compared</caption>
-          <thead><tr><th scope="col">Compare</th><th scope="col" data-col="core">Astro Nova</th><th scope="col" data-col="starter">Astro</th><th scope="col" data-col="pro">Astro Prime</th></tr></thead>
+          <caption class="sr-only">Astro, Astro Nova and Astro Prime compared</caption>
+          <thead><tr><th scope="col">Compare</th><th scope="col" data-col="starter">Astro</th><th scope="col" data-col="core">Astro Nova</th><th scope="col" data-col="pro">Astro Prime</th></tr></thead>
           <tbody>
-            <tr class="price-row"><th scope="row">Price</th><td data-col="core">₹0</td><td data-col="starter">₹0</td><td data-col="pro">₹599 one-time</td></tr>
-            <tr><th scope="row">Best for</th><td data-col="core">Experimenting with your own assistant</td><td data-col="starter">Learning the foundations</td><td data-col="pro">The full application</td></tr>
-            <tr><th scope="row">Voice</th><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="starter"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
-            <tr><th scope="row">Local AI / Ollama</th><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="starter"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
-            <tr><th scope="row">Memory</th><td data-col="core">Basic</td><td data-col="starter">Notes + memory</td><td data-col="pro"><span class="no" aria-label="Not listed">—</span></td></tr>
-            <tr><th scope="row">Interface</th><td data-col="core">Desktop interface</td><td data-col="starter">Futuristic desktop HUD</td><td data-col="pro">Advanced HUD</td></tr>
-            <tr><th scope="row">PC commands</th><td data-col="core"><span class="no" aria-label="Not listed">—</span></td><td data-col="starter">Basic PC commands</td><td data-col="pro">Smart Command Engine</td></tr>
-            <tr><th scope="row">Vision &amp; OCR</th><td data-col="core"><span class="no" aria-label="Not listed">—</span></td><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
-            <tr><th scope="row">Serious Mode</th><td data-col="core"><span class="no" aria-label="Not listed">—</span></td><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
-            <tr><th scope="row">Advanced workflows &amp; custom integrations</th><td data-col="core"><span class="no" aria-label="Not listed">—</span></td><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
-            <tr><th scope="row">Device automation</th><td data-col="core"><span class="no" aria-label="Not listed">—</span></td><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
-            <tr><th scope="row">Support</th><td data-col="core">Community</td><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="pro">Priority configuration</td></tr>
+            <tr class="price-row"><th scope="row">Price</th><td data-col="starter">₹0</td><td data-col="core">₹0</td><td data-col="pro">₹599 one-time</td></tr>
+            <tr><th scope="row">Best for</th><td data-col="starter">Learning the foundations</td><td data-col="core">Going further: gestures and TV control</td><td data-col="pro">The full application</td></tr>
+            <tr><th scope="row">Voice</th><td data-col="starter"><span class="yes" aria-label="Included">✓</span></td><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row">Local AI / Ollama</th><td data-col="starter"><span class="yes" aria-label="Included">✓</span></td><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row">Memory</th><td data-col="starter">Notes + memory</td><td data-col="core">Notes + memory</td><td data-col="pro"><span class="no" aria-label="Not listed">—</span></td></tr>
+            <tr><th scope="row">Interface</th><td data-col="starter">Futuristic desktop HUD</td><td data-col="core">Desktop interface</td><td data-col="pro">Advanced HUD</td></tr>
+            <tr><th scope="row">PC commands</th><td data-col="starter">Basic PC commands</td><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro">Smart Command Engine</td></tr>
+            <tr><th scope="row">Webcam gesture control</th><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="no" aria-label="Not listed">—</span></td></tr>
+            <tr><th scope="row">TV control (ADB)</th><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="core"><span class="yes" aria-label="Included">✓</span></td><td data-col="pro"><span class="no" aria-label="Not listed">—</span></td></tr>
+            <tr><th scope="row">Vision &amp; OCR</th><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="core"><span class="no" aria-label="Not listed">—</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row">Serious Mode</th><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="core"><span class="no" aria-label="Not listed">—</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row">Advanced workflows &amp; custom integrations</th><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="core"><span class="no" aria-label="Not listed">—</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row">Device automation</th><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="core"><span class="no" aria-label="Not listed">—</span></td><td data-col="pro"><span class="yes" aria-label="Included">✓</span></td></tr>
+            <tr><th scope="row">Support</th><td data-col="starter"><span class="no" aria-label="Not listed">—</span></td><td data-col="core">Community</td><td data-col="pro">Priority configuration</td></tr>
           </tbody>
         </table>
       </div>
@@ -893,8 +895,8 @@
         <div class="faq-answer"><p>It depends on which local model you connect. Smaller models run comfortably on modest hardware; larger ones benefit from a dedicated GPU. ASTRON itself is lightweight.</p></div>
       </details>
       <details class="faq-item">
-        <summary>What’s the difference between Astro Nova, Astro and Astro Prime?<span class="faq-icon" aria-hidden="true"></span></summary>
-        <div class="faq-answer"><p>Astro Nova is the free, self-configured community version and Astro is a gentler beginner edition. Astro Prime is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form.</p></div>
+        <summary>What’s the difference between Astro, Astro Nova and Astro Prime?<span class="faq-icon" aria-hidden="true"></span></summary>
+        <div class="faq-answer"><p>Astro is the free beginner edition. Astro Nova is the more advanced free edition, adding webcam gesture control and TV control, and you configure it yourself. Astro Prime is the full Windows application with Vision, Voice, the Smart Command Engine, Serious Mode, local AI and OCR. Done-for-you setups are available through the custom build form.</p></div>
       </details>
       <details class="faq-item">
         <summary>Can I request a feature that isn’t listed?<span class="faq-icon" aria-hidden="true"></span></summary>
@@ -995,11 +997,11 @@
 <script src="astron-pay-manual.js" defer></script>
 <script src="fx.js" defer></script>
 <script src="fx3.js" defer></script>
-<script src="fx4.js" defer></script>
+<script src="fx4.js?v=2" defer></script>
 <script src="fx2.js" defer></script>
 <script src="astron-assistant.js" defer></script>
 <script src="assistant-plus.js" defer></script>
-<script src="nexora.js" defer></script>
+<script src="nexora.js?v=2" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
 <script src="smooth.js" defer></script>
 </body>

@@ -19,7 +19,7 @@ function finder(){say('What will you use ASTRON on?');buttons([
     ['Yes, I need those',b=>{say(b,'user');result('Astro Prime (₹599 one-time)','It is the edition that lists vision, OCR and device automation.');}],
     ['No, not yet',b=>{say(b,'user');say('What matters more to you?');buttons([
       ['Learning the basics',c=>{say(c,'user');result('Astro (free)','It is the beginner edition, with voice, local AI, notes, memory and basic PC commands. It needs Python 3.11+ and Ollama.');}],
-      ['Experimenting',c=>{say(c,'user');result('Astro Nova (free)','It is the community version for experimenting. It needs a 64-bit Windows PC, Python 3.11+ and Ollama.');}]]);}]]);}],
+      ['Gestures, TV control and experimenting',c=>{say(c,'user');result('Astro Nova (free)','It is more advanced than Astro, adding webcam gesture control and TV control. It needs a 64-bit Windows PC, Python 3.11+ and Ollama.');}]]);}]]);}],
   ['Android phone',a=>{say(a,'user');say('Use ASTRON for Android. It is a separate app, and the current build is a debug build for early testers.');buttons([['See the Android app',()=>go('#astron-android-download')]]);}]]);}
 
 /* guided tour */
